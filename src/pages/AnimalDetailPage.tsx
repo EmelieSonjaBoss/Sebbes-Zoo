@@ -1,10 +1,12 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { fetchAnimalById, type AnimalDetail } from "../services/animals";
+import { useFeeding } from "../contexts/FeedingContext";
 
 export default function AnimalDetailPage() {
   const { id } = useParams();
   const [animal, setAnimal] = useState<AnimalDetail | null>(null);
+  const { getHungerStatus, feedAnimal, feedingState } = useFeeding();
 
   useEffect(() => {
     if (!id) return;
@@ -12,6 +14,16 @@ export default function AnimalDetailPage() {
   }, [id]);
 
   if (!animal) return <div className="min-h-[40vh] flex items-center justify-center text-2xl">Laddar djur...</div>;
+
+  const hungerStatus = getHungerStatus(animal.id);
+  const canFeed = hungerStatus === "hungry";
+  const lastFed = feedingState[animal.id];
+
+  const handleFeed = () => {
+    if (canFeed) {
+      feedAnimal(animal.id);
+    }
+  };
 
   return (
     <div className="flex flex-col items-center">
@@ -33,7 +45,28 @@ export default function AnimalDetailPage() {
           }}
         />
         <h2 className="text-4xl font-bold text-zoo-accent mb-4">{animal.name}</h2>
-        <p className="text-lg text-zoo-accent/90 text-center">{animal.longDescription}</p>
+        <p className="text-lg text-zoo-accent/90 text-center mb-6">{animal.longDescription}</p>
+        
+        {/* Feeding Section */}
+        <div className="w-full text-center">
+          <button
+            onClick={handleFeed}
+            disabled={!canFeed}
+            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+              canFeed
+                ? "bg-green-500 hover:bg-green-600 text-white shadow-lg hover:shadow-xl transform hover:scale-105"
+                : "bg-gray-300 text-gray-500 cursor-not-allowed"
+            }`}
+          >
+            {canFeed ? "🍽️ Mata djuret" : "🍽️ Redan mätt"}
+          </button>
+          
+          {lastFed && (
+            <p className="text-sm text-zoo-accent/70 mt-2">
+              Senast matad: {new Date(lastFed).toLocaleString('sv-SE')}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
