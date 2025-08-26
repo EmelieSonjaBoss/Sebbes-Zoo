@@ -36,7 +36,14 @@ export default function AnimalsList() {
         {animals.map(animal => (
           <li key={animal.id}>
             {/* Show animal image, name and description */}
-            <img src={animal.imageUrl} alt={animal.name} width={100} />
+            <img
+              src={animal.imageUrl}
+              alt={animal.name}
+              width={100}
+              onError={e => {
+                (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg"; // Use your own fallback image path
+              }}
+            />
             <div>{animal.name}</div>
             <div>{animal.shortDescription}</div>
           </li>
