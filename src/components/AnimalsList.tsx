@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 // Type definition for an animal object
 type Animal = {
@@ -32,20 +33,22 @@ export default function AnimalsList() {
   return (
     <div>
       <h2>Djuren</h2>
+      <Link to="/" className="back-btn">Tillbaka till startsidan</Link>
       <ul>
         {animals.map(animal => (
           <li key={animal.id}>
-            {/* Show animal image, name and description */}
-            <img
-              src={animal.imageUrl}
-              alt={animal.name}
-              width={100}
-              onError={e => {
-                (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg"; // Use your own fallback image path
-              }}
-            />
-            <div>{animal.name}</div>
-            <div>{animal.shortDescription}</div>
+            <Link to={`/animals/${animal.id}`}>
+              <img
+                src={animal.imageUrl}
+                alt={animal.name}
+                width={100}
+                onError={e => {
+                  (e.currentTarget as HTMLImageElement).src = "/fallback-animal.png";
+                }}
+              />
+              <div>{animal.name}</div>
+              <div>{animal.shortDescription}</div>
+            </Link>
           </li>
         ))}
       </ul>
