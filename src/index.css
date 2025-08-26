@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-zoo-yellow: #fff9c4;
-  --color-zoo-turquoise: #a7f3f0;
+  --color-zoo-yellow: #f6c271;
+  --color-zoo-turquoise: #d98227;
   --color-zoo-accent: #0ea5a4;
   --font-zoo: "Fredoka", sans-serif;
 }

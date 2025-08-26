@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchAnimals, type AnimalListItem } from "../services/animals";
+import { useFeeding } from "../contexts/FeedingContext";
+import HungerBadge from "../components/HungerBadge";
 
 export default function AnimalsPage() {
   const [animals, setAnimals] = useState<AnimalListItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const { getHungerStatus } = useFeeding();
 
   useEffect(() => {
     fetchAnimals()
@@ -21,19 +24,22 @@ export default function AnimalsPage() {
         {animals.map(animal => (
           <li
             key={animal.id}
-            className="group bg-white/70 backdrop-blur rounded-2xl border border-zoo-turquoise/40 shadow-sm hover:shadow-lg transition overflow-hidden"
+            className="group bg-white/70 backdrop-blur rounded-2xl border border-zoo-turquoise/40 shadow-sm hover:shadow-lg transition overflow-hidden relative"
           >
             <Link to={`/animals/${animal.id}`} className="flex flex-col items-center p-6">
-              <img
-                src={animal.imageUrl}
-                alt={animal.name}
-                width={140}
-                height={140}
-                className="rounded-full border-4 border-zoo-turquoise/60 object-cover aspect-square bg-white transform group-hover:scale-105 transition"
-                onError={e => {
-                  (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg";
-                }}
-              />
+              <div className="relative">
+                <img
+                  src={animal.imageUrl}
+                  alt={animal.name}
+                  width={140}
+                  height={140}
+                  className="rounded-full border-4 border-zoo-turquoise/60 object-cover aspect-square bg-white transform group-hover:scale-105 transition"
+                  onError={e => {
+                    (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg";
+                  }}
+                />
+                <HungerBadge status={getHungerStatus(animal.id)} />
+              </div>
               <div className="mt-3 text-xl font-bold text-zoo-accent">{animal.name}</div>
               <div className="text-base text-zoo-accent/80 text-center mt-2">{animal.shortDescription}</div>
             </Link>

@@ -14,14 +14,18 @@ export type AnimalDetail = {
   longDescription: string;
 };
 
-const API_BASE = "https://animals.azurewebsites.net/api";
+const API_BASE = import.meta.env.VITE_API_BASE ?? "https://animals.azurewebsites.net/api";
+
+const client = axios.create({
+  baseURL: API_BASE
+});
 
 export async function fetchAnimals(): Promise<AnimalListItem[]> {
-  const res = await axios.get(`${API_BASE}/animals`);
+  const res = await client.get(`/animals`);
   return res.data;
 }
 
 export async function fetchAnimalById(id: string | number): Promise<AnimalDetail> {
-  const res = await axios.get(`${API_BASE}/animals/${id}`);
+  const res = await client.get(`/animals/${id}`);
   return res.data;
 } 

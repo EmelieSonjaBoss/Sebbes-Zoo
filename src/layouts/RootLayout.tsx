@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 export default function RootLayout() {
   return (
     <div className="min-h-screen bg-zoo-yellow font-zoo text-zoo-accent">
-      <header className="sticky top-0 z-20 bg-white/70 backdrop-blur border-b border-zoo-turquoise">
+      <header className="sticky top-0 z-20 bg-white/70 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <Link to="/" className="text-2xl font-extrabold text-zoo-accent">Sebbes Zoo</Link>
           <nav className="flex items-center gap-2">
