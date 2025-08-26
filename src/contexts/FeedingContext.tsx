@@ -1,10 +1,34 @@
+/**
+ * Feeding Context
+ * 
+ * This context manages the feeding state for all animals in the zoo.
+ * It tracks when each animal was last fed and provides functions to:
+ * - Feed animals and update their feeding timestamps
+ * - Check hunger status based on time since last feeding
+ * - Determine if an animal can be fed (cooldown system)
+ * - Persist feeding data in localStorage
+ * 
+ * Hunger System:
+ * - Detail page: 4-hour feeding cooldown
+ * - List/Home pages: 3-hour "fed" status, 5-hour "soon" warning
+ * - Animals become "hungry" after their respective time limits
+ */
+
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
+/**
+ * Type definition for feeding state
+ * Maps animal IDs to their last feeding timestamp
+ */
 type FeedingState = {
   [animalId: number]: number; // animalId -> lastFed timestamp
 };
 
+/**
+ * Type definition for the feeding context
+ * Provides all feeding-related functions and state
+ */
 type FeedingContextType = {
   feedingState: FeedingState;
   feedAnimal: (animalId: number) => void;
@@ -12,28 +36,39 @@ type FeedingContextType = {
   canFeed: (animalId: number) => boolean;
 };
 
+// Create the context
 const FeedingContext = createContext<FeedingContextType | undefined>(undefined);
 
+/**
+ * Feeding Provider Component
+ * 
+ * Wraps the application to provide feeding functionality to all child components.
+ * Manages feeding state persistence and provides feeding-related functions.
+ */
 export function FeedingProvider({ children }: { children: ReactNode }) {
   const [feedingState, setFeedingState] = useState<FeedingState>({});
 
-  // Load from localStorage on mount
+  // Load feeding state from localStorage on component mount
   useEffect(() => {
     const saved = localStorage.getItem("zoo-feeding-state");
     if (saved) {
       try {
         setFeedingState(JSON.parse(saved));
       } catch {
-        // Invalid JSON, start fresh
+        // Invalid JSON, start with fresh state
       }
     }
   }, []);
 
-  // Save to localStorage whenever state changes
+  // Save feeding state to localStorage whenever it changes
   useEffect(() => {
     localStorage.setItem("zoo-feeding-state", JSON.stringify(feedingState));
   }, [feedingState]);
 
+  /**
+   * Feeds an animal by updating their last feeding timestamp
+   * @param animalId - The ID of the animal to feed
+   */
   const feedAnimal = (animalId: number) => {
     setFeedingState(prev => ({
       ...prev,
@@ -41,31 +76,39 @@ export function FeedingProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  /**
+   * Determines the hunger status of an animal based on time since last feeding
+   * @param animalId - The ID of the animal to check
+   * @param page - The page context (affects timing rules)
+   * @returns Hunger status: "fed", "soon", or "hungry"
+   */
   const getHungerStatus = (animalId: number, page: "detail" | "list" | "home"): "fed" | "soon" | "hungry" => {
     const lastFed = feedingState[animalId];
     if (!lastFed) return "hungry";
-    
-    const minutesSinceFed = (Date.now() - lastFed) / (1000 * 60);
-    
+
+    const hoursSinceFed = (Date.now() - lastFed) / (1000 * 60 * 60); // Convert to hours
+
     if (page === "detail") {
-      // Detail page: 4-minute rule for feeding button (TESTING: normally 4 hours)
-      if (minutesSinceFed < 4) return "fed";
+      if (hoursSinceFed < 4) return "fed"; // 4 hours for detail page
       return "hungry";
     } else {
-      // List and home pages: 3min warning, 5min needs food (TESTING: normally 3h/5h)
-      if (minutesSinceFed < 3) return "fed";
-      if (minutesSinceFed < 5) return "soon";
+      if (hoursSinceFed < 3) return "fed"; // 3 hours for list/home pages
+      if (hoursSinceFed < 5) return "soon"; // 5 hours for list/home pages
       return "hungry";
     }
   };
 
+  /**
+   * Checks if an animal can be fed (cooldown period has passed)
+   * @param animalId - The ID of the animal to check
+   * @returns True if the animal can be fed, false otherwise
+   */
   const canFeed = (animalId: number): boolean => {
     const lastFed = feedingState[animalId];
-    if (!lastFed) return true;
-    
-    const minutesSinceFed = (Date.now() - lastFed) / (1000 * 60);
-    // Detail page: can feed after 4 minutes (TESTING: normally 4 hours)
-    return minutesSinceFed >= 4;
+    if (!lastFed) return true; // Can always feed if never fed
+
+    const hoursSinceFed = (Date.now() - lastFed) / (1000 * 60 * 60);
+    return hoursSinceFed >= 4; // Can feed after 4 hours
   };
 
   return (
@@ -75,6 +118,12 @@ export function FeedingProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Hook to use the feeding context
+ * Must be used within a FeedingProvider
+ * @returns The feeding context with all functions and state
+ * @throws Error if used outside of FeedingProvider
+ */
 export function useFeeding() {
   const context = useContext(FeedingContext);
   if (!context) {

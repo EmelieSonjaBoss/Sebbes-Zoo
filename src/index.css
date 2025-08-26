@@ -1,3 +1,22 @@
+/**
+ * Main CSS Configuration File
+ * 
+ * This file configures the application's styling using Tailwind CSS v4.
+ * It defines custom theme colors, fonts, and base styles for the zoo application.
+ * 
+ * Custom Theme Colors:
+ * - zoo-yellow: Light yellow background (#f6c271)
+ * - zoo-orange: Warm orange accent (#d98227) 
+ * - zoo-turquoise: Teal accent color (#0ea5a4)
+ * 
+ * Typography:
+ * - zoo-font: Fredoka font family for playful, friendly appearance
+ * 
+ * Base Styles:
+ * - Applies zoo theme colors to body element
+ * - Sets default background, text color, and font family
+ */
+
 @import "tailwindcss";
 
 @theme {

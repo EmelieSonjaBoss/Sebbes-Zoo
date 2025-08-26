@@ -1,3 +1,22 @@
+/**
+ * Feeding Button Component
+ * 
+ * A specialized button component for feeding animals throughout the application.
+ * Shows different states based on whether the animal can be fed or not.
+ * 
+ * Features:
+ * - Dynamic appearance based on feeding availability
+ * - Bucket icon when feeding is possible, timer icon when not
+ * - Hover effects with rotation and scale animations
+ * - Prevents navigation when clicked (stops event propagation)
+ * - Tooltip showing feeding status
+ * - Consistent styling with other game buttons
+ * 
+ * States:
+ * - Available: Yellow background with bucket icon, can be clicked
+ * - Unavailable: Gray background with timer icon, disabled
+ */
+
 import { useFeeding } from "../contexts/FeedingContext";
 
 type FeedingButtonProps = {
@@ -9,6 +28,10 @@ type FeedingButtonProps = {
 export default function FeedingButton({ animalId, animalName, className = "" }: FeedingButtonProps) {
   const { feedAnimal, canFeed } = useFeeding();
 
+  /**
+   * Handles the feeding action when the button is clicked
+   * Prevents navigation and event bubbling to avoid conflicts
+   */
   const handleFeed = (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigation when clicking the feed button
     e.stopPropagation(); // Prevent event bubbling
