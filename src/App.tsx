@@ -1,25 +1,14 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-
-function Home() {
-  return (
-    <div>
-      <h1>Sebbes Zoo!</h1>
-      <Link to="/animals">Se djuren</Link>
-    </div>
-  );
-}
-
-function Animals() {
-  return <div>Här kommer djuren synas</div>;
-}
+import Home from "./components/Home";
+import AnimalsList from "./components/AnimalsList";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/animals" element={<Animals />} />
+        <Route path="/animals" element={<AnimalsList />} />
       </Routes>
     </BrowserRouter>
   );
