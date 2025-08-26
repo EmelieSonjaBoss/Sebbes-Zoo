@@ -12,13 +12,8 @@ export const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
-      {
-        path: "animals",
-        children: [
-          { index: true, element: <AnimalsPage /> },
-          { path: ":id", element: <AnimalDetailPage /> },
-        ],
-      },
+      { path: "animals", element: <AnimalsPage /> },
+      { path: "animals/:id", element: <AnimalDetailPage /> },
     ],
   },
 ]); 

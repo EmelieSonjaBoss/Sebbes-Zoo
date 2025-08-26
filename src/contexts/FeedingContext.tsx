@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 type FeedingState = {
   [animalId: number]: number; // animalId -> lastFed timestamp
@@ -7,7 +8,8 @@ type FeedingState = {
 type FeedingContextType = {
   feedingState: FeedingState;
   feedAnimal: (animalId: number) => void;
-  getHungerStatus: (animalId: number) => "fed" | "soon" | "hungry";
+  getHungerStatus: (animalId: number, page: "detail" | "list" | "home") => "fed" | "soon" | "hungry";
+  canFeed: (animalId: number) => boolean;
 };
 
 const FeedingContext = createContext<FeedingContextType | undefined>(undefined);
@@ -39,19 +41,35 @@ export function FeedingProvider({ children }: { children: ReactNode }) {
     }));
   };
 
-  const getHungerStatus = (animalId: number): "fed" | "soon" | "hungry" => {
+  const getHungerStatus = (animalId: number, page: "detail" | "list" | "home"): "fed" | "soon" | "hungry" => {
     const lastFed = feedingState[animalId];
     if (!lastFed) return "hungry";
     
-    const hoursSinceFed = (Date.now() - lastFed) / (1000 * 60 * 60);
+    const minutesSinceFed = (Date.now() - lastFed) / (1000 * 60);
     
-    if (hoursSinceFed < 3) return "fed";
-    if (hoursSinceFed < 5) return "soon";
-    return "hungry";
+    if (page === "detail") {
+      // Detail page: 4-minute rule for feeding button (TESTING: normally 4 hours)
+      if (minutesSinceFed < 4) return "fed";
+      return "hungry";
+    } else {
+      // List and home pages: 3min warning, 5min needs food (TESTING: normally 3h/5h)
+      if (minutesSinceFed < 3) return "fed";
+      if (minutesSinceFed < 5) return "soon";
+      return "hungry";
+    }
+  };
+
+  const canFeed = (animalId: number): boolean => {
+    const lastFed = feedingState[animalId];
+    if (!lastFed) return true;
+    
+    const minutesSinceFed = (Date.now() - lastFed) / (1000 * 60);
+    // Detail page: can feed after 4 minutes (TESTING: normally 4 hours)
+    return minutesSinceFed >= 4;
   };
 
   return (
-    <FeedingContext.Provider value={{ feedingState, feedAnimal, getHungerStatus }}>
+    <FeedingContext.Provider value={{ feedingState, feedAnimal, getHungerStatus, canFeed }}>
       {children}
     </FeedingContext.Provider>
   );

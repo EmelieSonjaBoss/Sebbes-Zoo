@@ -12,9 +12,9 @@ export default function ErrorPage() {
 
   return (
     <div className="min-h-[50vh] flex flex-col items-center justify-center text-center gap-4">
-      <h1 className="text-3xl font-bold">{title}</h1>
-      <p className="opacity-80">{message as string}</p>
-      <Link to="/" className="px-4 py-2 rounded bg-zooTurquoise text-zooAccent font-semibold">Till startsidan</Link>
+      <h1 className="text-3xl font-bold text-zoo-accent">{title}</h1>
+      <p className="opacity-80 text-zoo-accent">{message as string}</p>
+      <Link to="/" className="px-4 py-2 rounded bg-zoo-turquoise text-white font-semibold hover:bg-zoo-accent transition-colors">Till startsidan</Link>
     </div>
   );
 } 

@@ -2,13 +2,13 @@
 
 @theme {
   --color-zoo-yellow: #f6c271;
-  --color-zoo-turquoise: #d98227;
-  --color-zoo-accent: #0ea5a4;
+  --color-zoo-orange: #d98227;
+  --color-zoo-turquoise: #0ea5a4;
   --font-zoo: "Fredoka", sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-zoo-yellow text-zoo-accent font-zoo;
+    @apply bg-zoo-yellow text-zoo-turquoise font-zoo;
   }
 }
