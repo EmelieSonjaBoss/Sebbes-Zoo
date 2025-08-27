@@ -31,3 +31,20 @@
     @apply bg-zoo-yellow text-zoo-turquoise font-zoo;
   }
 }
+
+@layer utilities {
+  @keyframes fadeInOut2s {
+    0% {
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

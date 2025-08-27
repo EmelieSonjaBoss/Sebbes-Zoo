@@ -16,6 +16,7 @@ import { FeedingProvider } from "./contexts/FeedingContext";
 import { CleaningProvider } from "./contexts/CleaningContext";
 import { AnimalsProvider } from "./contexts/AnimalsContext";
 import { MedicationProvider } from "./contexts/MedicationContext";
+import { LoveProvider } from "./contexts/LoveContext";
 
 function App() {
   return (
@@ -23,7 +24,9 @@ function App() {
       <CleaningProvider>
         <FeedingProvider>
           <MedicationProvider>
-            <RouterProvider router={router} />
+            <LoveProvider>
+              <RouterProvider router={router} />
+            </LoveProvider>
           </MedicationProvider>
         </FeedingProvider>
       </CleaningProvider>

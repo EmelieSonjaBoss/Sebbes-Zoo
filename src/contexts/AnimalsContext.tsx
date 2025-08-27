@@ -16,14 +16,14 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { fetchAnimals, type AnimalListItem, type AnimalDetail } from "../services/animals";
+import { fetchAnimals, fetchAnimalById, type AnimalDetail } from "../services/animals";
 
 /**
  * Type definition for the animals context
  * Provides animals data and loading states
  */
 type AnimalsContextType = {
-  animals: AnimalListItem[];
+  animals: AnimalDetail[];
   loading: boolean;
   error: string | null;
   refreshAnimals: () => Promise<void>;
@@ -40,7 +40,7 @@ const AnimalsContext = createContext<AnimalsContextType | undefined>(undefined);
  * Manages animals data persistence and provides animals-related functions.
  */
 export function AnimalsProvider({ children }: { children: ReactNode }) {
-  const [animals, setAnimals] = useState<AnimalListItem[]>([]);
+  const [animals, setAnimals] = useState<AnimalDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,9 +66,12 @@ export function AnimalsProvider({ children }: { children: ReactNode }) {
       if (savedAnimals) {
         try {
           const parsedAnimals = JSON.parse(savedAnimals);
-          setAnimals(parsedAnimals);
-          setLoading(false);
-          return;
+          // Ensure we have detailed animal data
+          if (parsedAnimals.length > 0 && 'medicine' in parsedAnimals[0]) {
+            setAnimals(parsedAnimals);
+            setLoading(false);
+            return;
+          }
         } catch {
           // Invalid JSON, continue with error
         }
@@ -87,11 +90,18 @@ export function AnimalsProvider({ children }: { children: ReactNode }) {
       setLoading(true);
       setError(null);
 
-      const freshAnimals = await fetchAnimals();
-      setAnimals(freshAnimals);
+      // First get the list of animals
+      const animalList = await fetchAnimals();
+      
+      // Then fetch detailed data for each animal
+      const detailedAnimals = await Promise.all(
+        animalList.map(animal => fetchAnimalById(animal.id))
+      );
+      
+      setAnimals(detailedAnimals);
       
       // Store in localStorage
-      localStorage.setItem("zoo-animals-data", JSON.stringify(freshAnimals));
+      localStorage.setItem("zoo-animals-data", JSON.stringify(detailedAnimals));
       
       setLoading(false);
     } catch (err) {
@@ -106,11 +116,8 @@ export function AnimalsProvider({ children }: { children: ReactNode }) {
    * @returns The animal detail or null if not found
    */
   const getAnimalById = (id: number): AnimalDetail | null => {
-    // For now, we only have AnimalListItem in localStorage
-    // We could extend this to store full AnimalDetail objects
-    // or fetch individual animals as needed
     const animal = animals.find(a => a.id === id);
-    return animal ? { ...animal } as AnimalDetail : null;
+    return animal || null;
   };
 
   return (

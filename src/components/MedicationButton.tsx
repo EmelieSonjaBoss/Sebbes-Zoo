@@ -34,14 +34,7 @@ export default function MedicationButton({ animalId, animalName, requiresMedicin
     }
   };
 
-  // Button states
-  const getButtonStyle = () => {
-    if (canMedicate) {
-      return "bg-green-500 hover:bg-green-600 text-white";
-    } else {
-      return "bg-gray-400 cursor-not-allowed text-white";
-    }
-  };
+
 
   const getButtonText = () => {
     if (canMedicate) {
@@ -66,7 +59,11 @@ export default function MedicationButton({ animalId, animalName, requiresMedicin
       <button
         onClick={handleMedication}
         disabled={!canMedicate}
-        className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${getButtonStyle()}`}
+        className={`px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm ${
+          canMedicate 
+            ? "bg-zoo-turquoise text-white hover:bg-zoo-turquoise/90" 
+            : "bg-gray-400 cursor-not-allowed text-white"
+        }`}
         title={canMedicate ? `Ge medicin till ${animalName}` : `Vänta ${timeUntilNext.toFixed(1)} timmar`}
       >
         {getButtonText()}

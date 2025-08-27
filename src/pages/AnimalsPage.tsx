@@ -29,6 +29,7 @@ import { useAnimals } from "../contexts/AnimalsContext";
 import HungerBadge from "../components/HungerBadge";
 import FeedingButton from "../components/FeedingButton";
 import CleaningButton from "../components/CleaningButton";
+import MedicationBadge from "../components/MedicationBadge";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function AnimalsPage() {
@@ -95,6 +96,7 @@ export default function AnimalsPage() {
                     }}
                   />
                   <HungerBadge status={hungerStatus} />
+                  <MedicationBadge animalId={animal.id} requiresMedicine={animal.medicine !== "Inga"} />
                 </div>
                 <div className="mt-3 text-xl font-bold text-zoo-turquoise">{animal.name}</div>
                 <div className="text-base text-zoo-turquoise/80 text-center mt-2">{animal.shortDescription}</div>
