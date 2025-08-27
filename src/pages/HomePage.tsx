@@ -22,50 +22,43 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { fetchAnimals, type AnimalListItem } from "../services/animals";
 import { useFeeding } from "../contexts/FeedingContext";
+import { useAnimals } from "../contexts/AnimalsContext";
 import HungerBadge from "../components/HungerBadge";
 import SolidButton from "../components/SolidButton";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function HomePage() {
-  // State for animals data and loading status
-  const [animals, setAnimals] = useState<AnimalListItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Get animals data from context
+  const { animals, loading, error } = useAnimals();
   const [hungerCounts, setHungerCounts] = useState({ hungry: 0, soon: 0 });
+  const [lastUpdate, setLastUpdate] = useState(Date.now());
   const { getHungerStatus } = useFeeding();
 
-  // Fetch animals data on component mount
-  useEffect(() => {
-    fetchAnimals()
-      .then(data => {
-        setAnimals(data);
-      })
-      .catch(error => {
-        console.error("Error fetching animals:", error);
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  // Update hunger counts every hour (and on mount)
-  // This ensures the dashboard shows real-time information
+  // Update hunger counts and force re-render every minute
+  // This ensures the dashboard shows real-time information including individual animal status
   useEffect(() => {
     if (animals.length === 0) return;
 
-    const updateCounts = () => {
+    const updateEverything = () => {
+      // Update the counts
       const hungry = animals.filter(animal => getHungerStatus(animal.id, "home") === "hungry").length;
       const soon = animals.filter(animal => getHungerStatus(animal.id, "home") === "soon").length;
       setHungerCounts({ hungry, soon });
+      
+      // Force a re-render by updating a timestamp state
+      // This will make all individual animal hunger statuses update automatically
+      setLastUpdate(Date.now());
     };
 
     // Update immediately
-    updateCounts();
+    updateEverything();
 
-    // Update every hour (3600000 milliseconds)
-    const interval = setInterval(updateCounts, 3600000);
+    // Update every minute (60000 milliseconds) for more responsive hunger status
+    const interval = setInterval(updateEverything, 60000);
 
     return () => clearInterval(interval);
-  }, [animals, getHungerStatus]);
+  }, [animals, getHungerStatus, lastUpdate]);
 
   // Loading state with animated dots
   if (loading) {
@@ -79,6 +72,22 @@ export default function HomePage() {
           <span className="inline-block h-3 w-3 rounded-full bg-zoo-turquoise/70 animate-bounce [animation-delay:120ms]" />
           <span className="inline-block h-3 w-3 rounded-full bg-zoo-turquoise/50 animate-bounce [animation-delay:240ms]" />
         </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center">
+        <h1 className="text-5xl md:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-8">Sebbes Zoo</h1>
+        <div className="text-xl text-red-500 mb-8">Ett fel uppstod: {error}</div>
+        <button 
+          onClick={() => window.location.reload()} 
+          className="px-6 py-3 bg-zoo-turquoise text-white rounded-lg hover:bg-zoo-turquoise/80 transition"
+        >
+          Försök igen
+        </button>
       </div>
     );
   }
@@ -114,6 +123,8 @@ export default function HomePage() {
       <SolidButton to="/animals" variant="primary" className="mb-8 text-xl px-8 py-4">
         Till inhägnaderna
       </SolidButton>
+
+
 
       {/* Animal Status Dashboard - Miniature Cards */}
       <div className="w-full max-w-6xl">

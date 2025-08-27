@@ -58,6 +58,8 @@ export function useCleaning() {
 export function CleaningProvider({ children }: { children: ReactNode }) {
   const [cleaningState, setCleaningState] = useState<Record<number, number>>({});
   const [initializedAnimals, setInitializedAnimals] = useState<Set<number>>(new Set());
+  
+
 
   // Load cleaning state and initialized animals from localStorage on mount
   useEffect(() => {
@@ -66,9 +68,10 @@ export function CleaningProvider({ children }: { children: ReactNode }) {
     
     if (savedCleaning) {
       try {
-        setCleaningState(JSON.parse(savedCleaning));
+        const parsedCleaning = JSON.parse(savedCleaning);
+        setCleaningState(parsedCleaning);
       } catch (error) {
-        console.error("Failed to parse cleaning state:", error);
+        console.error("❌ CleaningContext: Failed to parse cleaning state:", error);
       }
     }
     
@@ -77,19 +80,27 @@ export function CleaningProvider({ children }: { children: ReactNode }) {
         const initializedArray = JSON.parse(savedInitialized);
         setInitializedAnimals(new Set(initializedArray));
       } catch (error) {
-        console.error("Failed to parse initialized animals:", error);
+        console.error("❌ CleaningContext: Failed to parse initialized animals:", error);
       }
     }
   }, []);
 
+
+
   // Save cleaning state to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem("zoo-cleaning-state", JSON.stringify(cleaningState));
+    // Only save if we actually have data
+    if (Object.keys(cleaningState).length > 0) {
+      localStorage.setItem("zoo-cleaning-state", JSON.stringify(cleaningState));
+    }
   }, [cleaningState]);
 
   // Save initialized animals to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem("zoo-cleaning-initialized", JSON.stringify(Array.from(initializedAnimals)));
+    // Only save if we actually have data
+    if (initializedAnimals.size > 0) {
+      localStorage.setItem("zoo-cleaning-initialized", JSON.stringify(Array.from(initializedAnimals)));
+    }
   }, [initializedAnimals]);
 
   /**
@@ -113,16 +124,24 @@ export function CleaningProvider({ children }: { children: ReactNode }) {
     const lastCleaned = cleaningState[animalId];
     
     // If no cleaning state exists, it's dirty
-    if (!lastCleaned) return "dirty";
+    if (!lastCleaned) {
+      return "dirty";
+    }
 
     const hoursSinceCleaned = (Date.now() - lastCleaned) / (1000 * 60 * 60); // Convert to hours
 
     if (page === "detail") {
-      if (hoursSinceCleaned < 24) return "clean"; // 24 hours for detail page
+      if (hoursSinceCleaned < 24) {
+        return "clean";
+      }
       return "dirty";
     } else {
-      if (hoursSinceCleaned < 20) return "clean"; // 20 hours for list/home pages
-      if (hoursSinceCleaned < 24) return "soon"; // 24 hours for list/home pages
+      if (hoursSinceCleaned < 20) {
+        return "clean";
+      }
+      if (hoursSinceCleaned < 24) {
+        return "soon";
+      }
       return "dirty";
     }
   };
@@ -146,11 +165,29 @@ export function CleaningProvider({ children }: { children: ReactNode }) {
    * @param animalId - The ID of the animal to initialize
    */
   const initializeRandomState = (animalId: number) => {
-    // Only initialize once per animal
-    if (initializedAnimals.has(animalId)) return;
+    // CRITICAL: Check localStorage directly for ANY saved data
+    // This prevents overwriting saved states even before they're loaded into state
+    const savedCleaning = localStorage.getItem("zoo-cleaning-state");
+    const savedFeeding = localStorage.getItem("zoo-feeding-state");
     
-    // Check if animal already has a cleaning state
-    if (cleaningState[animalId] !== undefined) return;
+    // Check if there's meaningful saved data (not just empty objects)
+    const hasSavedCleaning = savedCleaning && savedCleaning !== "{}";
+    const hasSavedFeeding = savedFeeding && savedFeeding !== "{}";
+    
+    if (hasSavedCleaning || hasSavedFeeding) {
+      return;
+    }
+    
+    // For first-time visitors or after clearing data, always initialize
+    // Only skip if this animal was already initialized in this session
+    if (initializedAnimals.has(animalId)) {
+      return;
+    }
+    
+    // Check if animal already has a cleaning state (shouldn't happen for first-time visitors)
+    if (cleaningState[animalId] !== undefined) {
+      return;
+    }
 
     // Generate random state: 40% clean, 60% dirty
     const random = Math.random();
@@ -159,14 +196,15 @@ export function CleaningProvider({ children }: { children: ReactNode }) {
       // Clean - set to a recent time (within last 12 hours)
       const hoursAgo = random * 12; // 0-12 hours ago
       const pastTime = Date.now() - (hoursAgo * 60 * 60 * 1000);
+      
+      // Use a callback to ensure we get the latest state
       setCleaningState(prev => ({
         ...prev,
         [animalId]: pastTime
       }));
-    } else {
-      // Dirty - don't set a cleaning state, let it remain undefined (which means dirty)
-      // This will make the getCleaningStatus return "dirty"
     }
+    // Dirty - don't set a cleaning state, let it remain undefined (which means dirty)
+    // This will make the getCleaningStatus return "dirty"
     
     // Mark this animal as initialized
     setInitializedAnimals(prev => new Set(prev).add(animalId));

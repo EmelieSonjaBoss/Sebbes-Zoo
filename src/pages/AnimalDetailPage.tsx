@@ -44,13 +44,23 @@ import { getAnimalImageStyle } from "../utils/imagePositioning";
 export default function AnimalDetailPage() {
   const { id } = useParams();
   const [animal, setAnimal] = useState<AnimalDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const { feedingState, getHungerStatus } = useFeeding();
   const { initializeRandomState } = useCleaning();
+
 
   // Fetch animal data when the ID parameter changes
   useEffect(() => {
     if (!id) return;
-    fetchAnimalById(id).then(setAnimal);
+    
+    setLoading(true);
+    setError(null);
+    
+    fetchAnimalById(id)
+      .then(setAnimal)
+      .catch(err => setError(err instanceof Error ? err.message : "Failed to load animal"))
+      .finally(() => setLoading(false));
   }, [id]);
 
   // Initialize random cleaning state if not already set
@@ -62,7 +72,13 @@ export default function AnimalDetailPage() {
   }, [animal, initializeRandomState]);
 
   // Loading state
-  if (!animal) return <div className="min-h-[40vh] flex items-center justify-center text-2xl">Laddar djur...</div>;
+  if (loading) return <div className="min-h-[40vh] flex items-center justify-center text-2xl">Laddar djur...</div>;
+
+  // Error state
+  if (error) return <div className="min-h-[40vh] flex items-center justify-center text-2xl text-red-500">Ett fel uppstod: {error}</div>;
+
+  // No animal data
+  if (!animal) return <div className="min-h-[40vh] flex items-center justify-center text-2xl">Djur hittades inte</div>;
 
   // Get current feeding and hunger status for this animal
   const lastFed = feedingState[animal.id];

@@ -47,22 +47,28 @@ const FeedingContext = createContext<FeedingContextType | undefined>(undefined);
  */
 export function FeedingProvider({ children }: { children: ReactNode }) {
   const [feedingState, setFeedingState] = useState<FeedingState>({});
+  
+
 
   // Load feeding state from localStorage on component mount
   useEffect(() => {
     const saved = localStorage.getItem("zoo-feeding-state");
     if (saved) {
       try {
-        setFeedingState(JSON.parse(saved));
-      } catch {
-        // Invalid JSON, start with fresh state
+        const parsedState = JSON.parse(saved);
+        setFeedingState(parsedState);
+      } catch (error) {
+        console.error("❌ FeedingContext: Failed to parse feeding state:", error);
       }
     }
   }, []);
 
   // Save feeding state to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem("zoo-feeding-state", JSON.stringify(feedingState));
+    // Only save if we actually have data
+    if (Object.keys(feedingState).length > 0) {
+      localStorage.setItem("zoo-feeding-state", JSON.stringify(feedingState));
+    }
   }, [feedingState]);
 
   /**

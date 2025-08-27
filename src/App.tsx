@@ -14,14 +14,17 @@ import { RouterProvider } from "react-router-dom";
 import { router } from "./Router";
 import { FeedingProvider } from "./contexts/FeedingContext";
 import { CleaningProvider } from "./contexts/CleaningContext";
+import { AnimalsProvider } from "./contexts/AnimalsContext";
 
 function App() {
   return (
-    <CleaningProvider>
-      <FeedingProvider>
-        <RouterProvider router={router} />
-      </FeedingProvider>
-    </CleaningProvider>
+    <AnimalsProvider>
+      <CleaningProvider>
+        <FeedingProvider>
+          <RouterProvider router={router} />
+        </FeedingProvider>
+      </CleaningProvider>
+    </AnimalsProvider>
   );
 }
 

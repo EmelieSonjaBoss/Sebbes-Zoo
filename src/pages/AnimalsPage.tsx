@@ -21,29 +21,21 @@
  * - Random initial cleaning states create varied starting conditions
  */
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { fetchAnimals, type AnimalListItem } from "../services/animals";
 import { useFeeding } from "../contexts/FeedingContext";
 import { useCleaning } from "../contexts/CleaningContext";
+import { useAnimals } from "../contexts/AnimalsContext";
 import HungerBadge from "../components/HungerBadge";
 import FeedingButton from "../components/FeedingButton";
 import CleaningButton from "../components/CleaningButton";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function AnimalsPage() {
-  // State for animals data and loading status
-  const [animals, setAnimals] = useState<AnimalListItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Get animals data from context
+  const { animals, loading, error } = useAnimals();
   const { getHungerStatus } = useFeeding();
   const { initializeRandomState } = useCleaning();
-
-  // Fetch animals data on component mount
-  useEffect(() => {
-    fetchAnimals()
-      .then(data => setAnimals(data))
-      .finally(() => setLoading(false));
-  }, []);
 
   // Initialize random cleaning states for all animals
   // This runs once per animal to create varied starting conditions
@@ -70,6 +62,9 @@ export default function AnimalsPage() {
 
   // Loading state
   if (loading) return <div className="min-h-[40vh] flex items-center justify-center text-2xl">Laddar djur...</div>;
+
+  // Error state
+  if (error) return <div className="min-h-[40vh] flex items-center justify-center text-2xl text-red-500">Ett fel uppstod: {error}</div>;
 
   return (
     <div className="flex flex-col items-center">
