@@ -95,7 +95,8 @@ export function FeedingProvider({ children }: { children: ReactNode }) {
     const hoursSinceFed = (Date.now() - lastFed) / (1000 * 60 * 60); // Convert to hours
 
     if (page === "detail") {
-      if (hoursSinceFed < 4) return "fed"; // 4 hours for detail page
+      if (hoursSinceFed < 3) return "fed"; // 3 hours for detail page
+      if (hoursSinceFed < 5) return "soon"; // 5 hours for detail page
       return "hungry";
     } else {
       if (hoursSinceFed < 3) return "fed"; // 3 hours for list/home pages

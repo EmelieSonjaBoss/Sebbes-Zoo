@@ -39,6 +39,7 @@ import HungerBadge from "../components/HungerBadge";
 import SolidButton from "../components/SolidButton";
 import FeedingButton from "../components/FeedingButton";
 import CleaningButton from "../components/CleaningButton";
+import MedicationButton from "../components/MedicationButton";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function AnimalDetailPage() {
@@ -171,14 +172,6 @@ export default function AnimalDetailPage() {
 
         {/* Health Status and Feeding Information */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 w-full">
-          {/* Medicine Information */}
-          <div className="bg-white/50 rounded-lg px-4 py-3 border border-zoo-turquoise/30">
-            <h3 className="text-lg font-semibold text-zoo-turquoise mb-2">Hälsostatus</h3>
-            <p className="text-zoo-turquoise/80">
-              {formatMedicine(animal.medicine)}
-            </p>
-          </div>
-
           {/* Feeding Information Section */}
           <div className="bg-white/50 rounded-lg px-4 py-3 border border-zoo-turquoise/30">
             <h3 className="text-lg font-semibold text-zoo-turquoise mb-3">Matningsinformation</h3>
@@ -194,6 +187,23 @@ export default function AnimalDetailPage() {
               )}
             </div>
           </div>
+         
+          {/* Medicine Information */}
+          <div className="bg-white/50 rounded-lg px-4 py-3 border border-zoo-turquoise/30">
+            <h3 className="text-lg font-semibold text-zoo-turquoise mb-2">Hälsostatus</h3>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-zoo-turquoise/80">
+                Behöver {formatMedicine(animal.medicine)}
+              </p>
+              <MedicationButton 
+                animalId={animal.id}
+                animalName={animal.name}
+                requiresMedicine={animal.medicine !== "Inga"}
+              />
+            </div>
+          </div>
+
+         
         </div>
 
         {/* Long Description */}
