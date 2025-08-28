@@ -26,7 +26,7 @@ export default function RootLayout() {
           {/* Logo and brand */}
           <Link to="/" className="text-2xl font-extrabold text-zoo-accent flex items-center gap-2">
             Sebbes Zoo
-            <img src="/bucket.png" alt="Bucket" className="w-10 h-10" />
+            <img src="./bucket.png" alt="Bucket" className="w-10 h-10" />
           </Link>
           {/* Navigation menu */}
           <nav className="flex items-center gap-2">

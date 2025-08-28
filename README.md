@@ -121,7 +121,38 @@ The application integrates with the zoo animals API:
 - **Install Prompt**: Native app installation.
 - **Offline Support**: Core functionality works without internet.
 
+## Deployment
 
+### GitHub Pages
+
+This application is configured for deployment on GitHub Pages. The deployment is automated using GitHub Actions.
+
+#### Automatic Deployment
+- Every push to the `main` branch automatically triggers a deployment
+- The app is built and deployed to GitHub Pages
+- Your app will be available at: `https://[your-username].github.io/fed24d-the-zoo-EmelieSonjaBoss/`
+
+#### Manual Deployment
+If you prefer to deploy manually:
+
+```bash
+# Build the project
+npm run build
+
+# Deploy to GitHub Pages
+npm run deploy
+```
+
+#### Setup Requirements
+1. **Repository Settings**: Enable GitHub Pages in your repository settings
+   - Go to Settings → Pages
+   - Source: Deploy from a branch
+   - Branch: `gh-pages` (created automatically)
+   - Folder: `/ (root)`
+
+2. **GitHub Actions**: The workflow file (`.github/workflows/deploy.yml`) handles the build and deployment process
+
+3. **Base URL**: The app is configured with the correct base path for your repository name
 
 ## License
 

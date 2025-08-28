@@ -17,7 +17,7 @@ export default function GlobalCompletionAlert() {
       onClose={() => setShowCompletionAlert(false)}
       icon={
         <div className="flex items-center justify-center gap-4">
-          <img src="/caretaker.png" alt="Happy Caretaker" className="w-20 h-20" />
+          <img src="./caretaker.png" alt="Happy Caretaker" className="w-20 h-20" />
           <div className="text-4xl">🌟</div>
         </div>
       }

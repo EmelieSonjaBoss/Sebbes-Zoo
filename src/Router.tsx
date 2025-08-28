@@ -12,16 +12,18 @@
  * / - Home page (index route)
  * /animals - Animals list page
  * /animals/:id - Individual animal detail page
+ * 
+ * Note: Using HashRouter for GitHub Pages compatibility
  */
 
-import { createBrowserRouter } from "react-router-dom";
+import { createHashRouter } from "react-router-dom";
 import RootLayout from "./layouts/RootLayout";
 import ErrorPage from "./routes/ErrorPage";
 import HomePage from "./pages/HomePage";
 import AnimalsPage from "./pages/AnimalsPage";
 import AnimalDetailPage from "./pages/AnimalDetailPage";
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: "/",
     element: <RootLayout />,

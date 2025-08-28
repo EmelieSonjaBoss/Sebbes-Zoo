@@ -92,9 +92,9 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
         onClose={() => setShowBiteAlert(false)}
         icon={
           biteMessage.includes("allvarligt") ? (
-            <img src="/ambulance.png" alt="Ambulance" className="w-24 h-24 mx-auto" />
+            <img src="./ambulance.png" alt="Ambulance" className="w-24 h-24 mx-auto" />
           ) : (
-            <img src="/caretaker-sad.png" alt="Sad Caretaker" className="w-24 h-24 mx-auto" />
+            <img src="./caretaker-sad.png" alt="Sad Caretaker" className="w-24 h-24 mx-auto" />
           )
         }
         title={biteMessage.includes("allvarligt") ? "Akutvård behövs!" : "Ouch!"}
