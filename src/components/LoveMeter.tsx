@@ -42,8 +42,8 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       
       setShowBiteAlert(true);
       
-      // Auto-hide alert after 5 seconds for serious bites, 4 for regular
-      setTimeout(() => setShowBiteAlert(false), isSeriousBite ? 5000 : 4000);
+      // Auto-hide alert after 6 seconds for serious bites, 5 for regular
+      setTimeout(() => setShowBiteAlert(false), isSeriousBite ? 6000 : 5000);
     }
   };
 
@@ -60,7 +60,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
     <div className="px-6 py-4">
       {/* Progress Bar */}
       <div className="mb-4">
-        <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+        <div className="mx-auto block w-3/4 bg-gray-200 rounded-full h-2 overflow-hidden">
           <div 
             className={`h-full transition-all duration-500 ease-out ${getProgressBarColor()}`}
             style={{ width: `${lovePercentage}%` }}
@@ -72,10 +72,10 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       <button
         onClick={handleGiveLove}
         disabled={isFull}
-        className={`w-full px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm ${
+        className={` mx-auto block px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm ${
           isFull 
-            ? "bg-zoo-orange text-white hover:bg-zoo-orange/90 cursor-not-allowed" 
-            : "bg-zoo-turquoise text-white hover:bg-zoo-turquoise/90"
+            ? "bg-neutral-400 text-white hover:bg-neutral-500/90 cursor-not-allowed" 
+            : "bg-pink-500 text-white hover:bg-pink-600/90"
         }`}
         title={isFull ? `${animalName} älskar dig redan!` : `Ge kärlek till ${animalName}`}
       >

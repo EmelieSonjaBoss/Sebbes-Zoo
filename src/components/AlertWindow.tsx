@@ -27,7 +27,7 @@ export default function AlertWindow({
   message, 
   buttonText = "Okej",
   autoHide = false,
-  autoHideDelay = 4000
+  autoHideDelay = 5000
 }: AlertWindowProps) {
   
   // Auto-hide functionality

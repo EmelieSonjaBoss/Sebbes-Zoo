@@ -13,6 +13,8 @@
  */
 
 import { Link, Outlet } from "react-router-dom";
+import GlobalCompletionAlert from "../components/GlobalCompletionAlert";
+import WelcomeAlert from "../components/WelcomeAlert";
 
 export default function RootLayout() {
   return (
@@ -39,6 +41,12 @@ export default function RootLayout() {
           <Outlet />
         </div>
       </main>
+      
+      {/* Global Completion Alert - Shows from anywhere in the app */}
+      <GlobalCompletionAlert />
+      
+      {/* Welcome Alert - Shows to first-time visitors */}
+      <WelcomeAlert />
     </div>
   );
 } 

@@ -26,10 +26,10 @@ import { useFeeding } from "../contexts/FeedingContext";
 import { useAnimals } from "../contexts/AnimalsContext";
 import { useMedication } from "../contexts/MedicationContext";
 import { useLove } from "../contexts/LoveContext";
-import { useCleaning } from "../contexts/CleaningContext";
+
 import HungerBadge from "../components/HungerBadge";
 import SolidButton from "../components/SolidButton";
-import AlertWindow from "../components/AlertWindow";
+
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function HomePage() {
@@ -38,11 +38,11 @@ export default function HomePage() {
   const [hungerCounts, setHungerCounts] = useState({ hungry: 0, soon: 0 });
   const [medicationCounts, setMedicationCounts] = useState({ needMedication: 0, wantLove: 0 });
   const [lastUpdate, setLastUpdate] = useState(Date.now());
-  const [showCompletionAlert, setShowCompletionAlert] = useState(false);
+
   const { getHungerStatus } = useFeeding();
   const { canGiveMedication } = useMedication();
   const { getLoveLevel } = useLove();
-  const { getCleaningStatus } = useCleaning();
+
 
   // Update hunger counts and force re-render every minute
   // This ensures the dashboard shows real-time information including individual animal status
@@ -63,15 +63,7 @@ export default function HomePage() {
       const wantLove = animals.filter(animal => getLoveLevel(animal.id) < 2).length;
       setMedicationCounts({ needMedication, wantLove });
       
-      // Check if all tasks are completed
-      const allClean = animals.every(animal => getCleaningStatus(animal.id, "home") === "clean");
-      const allTasksCompleted = hungerCounts.hungry === 0 && needMedication === 0 && allClean;
-      
-      if (allTasksCompleted && !showCompletionAlert) {
-        setShowCompletionAlert(true);
-        // Auto-hide after 5 seconds
-        setTimeout(() => setShowCompletionAlert(false), 5000);
-      }
+
       
       // Force a re-render by updating a timestamp state
       // This will make all individual animal hunger statuses update automatically
@@ -197,22 +189,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Completion Alert - Using Reusable AlertWindow Component */}
-      <AlertWindow
-        isVisible={showCompletionAlert}
-        onClose={() => setShowCompletionAlert(false)}
-        icon={
-          <div className="flex items-center justify-center gap-4">
-            <img src="/caretaker.png" alt="Happy Caretaker" className="w-20 h-20" />
-            <div className="text-4xl">⭐</div>
-          </div>
-        }
-        title="Perfekt jobbat! 🎉"
-        message="Du har slutfört alla dina uppgifter! Dina djur är glada och nöjda! ✨"
-        buttonText="Fantastiskt! 🎊"
-        autoHide={true}
-        autoHideDelay={5000}
-      />
+
     </div>
   );
 } 

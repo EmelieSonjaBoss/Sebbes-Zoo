@@ -20,7 +20,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-zoo-yellow: #f6c271;
+  --color-zoo-yellow: #f8bd61;
   --color-zoo-orange: #d98227;
   --color-zoo-turquoise: #0ea5a4;
   --font-zoo: "Fredoka", sans-serif;
