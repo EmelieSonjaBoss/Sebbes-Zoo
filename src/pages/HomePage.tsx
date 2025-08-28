@@ -78,7 +78,7 @@ export default function HomePage() {
     const interval = setInterval(updateEverything, 60000);
 
     return () => clearInterval(interval);
-  }, [animals, getHungerStatus, lastUpdate]);
+  }, [animals, getHungerStatus, canGiveMedication, getLoveLevel, lastUpdate]);
 
   // Loading state with animated dots
   if (loading) {

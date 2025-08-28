@@ -100,7 +100,7 @@ export default function AnimalsPage() {
                   <MedicationBadge animalId={animal.id} requiresMedicine={animal.medicine !== "Inga"} />
                 </div>
                 <div className="mt-3 text-xl font-bold text-zoo-turquoise">{animal.name}</div>
-                <div className="text-base text-zoo-turquoise/80 text-center mt-2">{animal.shortDescription}</div>
+                <div className="text-sm xs:text-base text-zoo-turquoise/80 text-center mt-2">{animal.shortDescription}</div>
               </Link>
 
               {/* Cleaning Button - Top-left */}

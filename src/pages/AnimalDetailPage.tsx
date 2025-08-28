@@ -127,7 +127,7 @@ export default function AnimalDetailPage() {
       </div>
 
       {/* Animal Detail Card */}
-      <div className="rounded-2xl bg-white/70 backdrop-blur border border-zoo-turquoise/40 shadow-md p-8 flex flex-col items-center w-full max-w-3xl relative">
+      <div className="rounded-2xl bg-white/70 backdrop-blur border border-zoo-turquoise/40 shadow-md p-4 xs:p-8 flex flex-col items-center w-full max-w-3xl relative">
         {/* Cleaning Button - Top-left */}
         <div className="absolute top-4 left-4">
           <CleaningButton animalId={animal.id} animalName={animal.name} />
