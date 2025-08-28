@@ -35,7 +35,6 @@ export function TaskCompletionProvider({ children }: { children: React.ReactNode
   const checkTaskCompletion = () => {
     // Make sure we have animals loaded before checking anything
     if (animals.length === 0) {
-      console.log("⚠️ Task Completion: No animals loaded yet");
       return false;
     }
 
@@ -59,15 +58,7 @@ export function TaskCompletionProvider({ children }: { children: React.ReactNode
 
     const allTasksCompleted = hungryCount === 0 && needMedicationCount === 0 && needCleaningCount === 0;
     
-    // Debug logging
-    console.log("🔍 Task Completion Check:", {
-      totalAnimals: animals.length,
-      hungryCount,
-      needMedicationCount,
-      needCleaningCount,
-      allTasksCompleted,
-      lastCompletionState
-    });
+    // Debug logging removed for production
     
     return allTasksCompleted;
   };
@@ -81,16 +72,10 @@ export function TaskCompletionProvider({ children }: { children: React.ReactNode
 
     const currentCompletionState = checkTaskCompletion();
     
-    // Debug logging for state transitions
-    console.log("🔄 Completion State Change:", {
-      current: currentCompletionState,
-      last: lastCompletionState,
-      shouldShowAlert: currentCompletionState && !lastCompletionState
-    });
+    // Debug logging removed for production
     
     // Only show alert when transitioning from incomplete to complete
     if (currentCompletionState && !lastCompletionState) {
-      console.log("🎉 SHOWING COMPLETION ALERT!");
       setShowCompletionAlert(true);
       // Auto-hide after 5 seconds
       const timer = setTimeout(() => setShowCompletionAlert(false), 5000);
