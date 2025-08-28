@@ -15,6 +15,9 @@
  * Base Styles:
  * - Applies zoo theme colors to body element
  * - Sets default background, text color, and font family
+ * 
+ * - Breakpoints:
+ * - xs: 360px
  */
 
 @import "tailwindcss";
@@ -24,6 +27,9 @@
   --color-zoo-orange: #d98227;
   --color-zoo-turquoise: #0ea5a4;
   --font-zoo: "Fredoka", sans-serif;
+
+  /* Custom xs breakpoint */
+  --breakpoint-xs: 22.5rem; /* 360px */
 }
 
 @layer base {

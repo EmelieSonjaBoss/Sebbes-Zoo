@@ -76,7 +76,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       <button
         onClick={handleGiveLove}
         disabled={isFull}
-        className={` mx-auto block px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm ${
+        className={` mx-auto block text-xs xs:text-lg px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 ${
           isFull 
             ? "bg-neutral-400 text-white hover:bg-neutral-500/90 cursor-not-allowed" 
             : "bg-pink-500 text-white hover:bg-pink-600/90"

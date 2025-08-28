@@ -169,7 +169,7 @@ export default function AnimalDetailPage() {
         </div>
 
         {/* Short Description */}
-        <p className="text-lg text-zoo-turquoise/90 text-center mb-4 max-w-2xl">
+        <p className="text-base xs:text-lg text-zoo-turquoise/90 text-center mb-4 max-w-2xl">
           {animal.shortDescription}
         </p>
 
@@ -182,25 +182,25 @@ export default function AnimalDetailPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 w-full">
           {/* Feeding Information Section */}
           <div className="bg-white/50 rounded-lg px-4 py-3 border border-zoo-turquoise/30">
-            <h3 className="text-lg font-semibold text-zoo-turquoise mb-3">Matningsinformation</h3>
+            <h3 className="text-sm xs:text-lg font-semibold text-zoo-turquoise mb-3">Matningsinformation</h3>
             
             {/* Local Feeding System Status */}
             <div>
               {lastFed ? (
-                <p className="text-zoo-turquoise/80">
+                <p className="text-zoo-turquoise/80 text-sm xs:text-lg">
                   Senast matad: {new Date(lastFed).toLocaleString('sv-SE')}
                 </p>
               ) : (
-                <p className="text-zoo-turquoise/80">Inte matad än</p>
+                <p className="text-zoo-turquoise/80 text-sm xs:text-lg">Inte matad än</p>
               )}
             </div>
           </div>
           
           {/* Medicine Information */}
           <div className="bg-white/50 rounded-lg px-4 py-3 border border-zoo-turquoise/30">
-            <h3 className="text-lg font-semibold text-zoo-turquoise mb-2">Mediciner</h3>
+            <h3 className="text-sm xs:text-lg font-semibold text-zoo-turquoise mb-2">Mediciner</h3>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-zoo-turquoise/80">
+              <p className="text-zoo-turquoise/80 text-sm xs:text-lg">
                 {formatMedicine(animal.medicine)}
               </p>
               <MedicationButton 
@@ -214,8 +214,8 @@ export default function AnimalDetailPage() {
 
         {/* Long Description */}
         <div className="bg-white/50 rounded-lg px-4 py-3 mb-6 border border-zoo-turquoise/30">
-          <h3 className="text-lg font-semibold text-zoo-turquoise mb-2 text-left">Om {animal.name}</h3>
-          <p className="text-zoo-turquoise/80 text-left leading-relaxed">
+          <h3 className="text-sm xs:text-lg font-semibold text-zoo-turquoise mb-2 text-left">Om {animal.name}</h3>
+          <p className="text-zoo-turquoise/80 text-left leading-relaxed text-sm xs:text-lg">
             {animal.longDescription}
           </p>
         </div>

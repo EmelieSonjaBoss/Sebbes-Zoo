@@ -64,7 +64,7 @@ export default function AlertWindow({
         {/* Close Button */}
                             <button
                       onClick={onClose}
-                      className="px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-lg font-medium bg-red-500 text-white hover:bg-red-600"
+                      className="px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-xs xs:text-lg font-medium bg-red-500 text-white hover:bg-red-600"
                     >
                       {buttonText}
                     </button>

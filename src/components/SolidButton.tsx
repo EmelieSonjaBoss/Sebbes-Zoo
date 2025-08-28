@@ -27,7 +27,7 @@ type SolidButtonProps = {
 
 export default function SolidButton({ to, children, className = "", variant = "primary" }: SolidButtonProps) {
   // Base classes applied to all buttons
-  const baseClasses = "whitespace-nowrap px-3.5 py-3 text-xs sm:px-6 sm:text-base rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105";
+  const baseClasses = "whitespace-nowrap px-3.5 py-3 text-xs sm:px-6 text-sm xs:text-base rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105";
   
   // Variant-specific styling
   const variantClasses = {

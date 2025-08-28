@@ -59,7 +59,7 @@ export default function MedicationButton({ animalId, animalName, requiresMedicin
       <button
         onClick={handleMedication}
         disabled={!canMedicate}
-        className={`whitespace-nowrap mx-0.1 my-0.1 px-1.5 py-3 sm:px-6  rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-sm ${
+        className={`whitespace-nowrap mx-0.1 my-0.1 px-1.5 py-3 sm:px-6 text-xs xs:text-lg rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 ${
           canMedicate 
             ? "bg-zoo-turquoise text-white hover:bg-zoo-turquoise/90" 
             : "bg-gray-400 cursor-not-allowed text-white"
