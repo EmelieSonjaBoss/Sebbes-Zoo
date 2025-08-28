@@ -24,7 +24,7 @@ export default function RootLayout() {
       <header className="sticky top-0 z-20 bg-white/70 backdrop-blur border-b">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* Logo and brand */}
-          <Link to="/" className="text-2xl font-extrabold text-zoo-accent flex items-center gap-2">
+          <Link to="/" className="text-1xl sm:text-2xl font-extrabold text-zoo-accent flex items-center gap-2">
             Sebbes Zoo
             <img src="./bucket.png" alt="Bucket" className="w-10 h-10" />
           </Link>

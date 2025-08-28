@@ -117,7 +117,7 @@ export default function AnimalDetailPage() {
   return (
     <div className="flex flex-col items-center">
       {/* Navigation Buttons */}
-      <div className="flex gap-10 mb-6">
+      <div className="flex gap-5 mb-6 sm:gap-10">
         <SolidButton to="/animals" variant="primary">
           Till inhägnaderna
         </SolidButton>

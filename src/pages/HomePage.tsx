@@ -84,7 +84,7 @@ export default function HomePage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <h1 className="text-5xl md:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-8">Sebbes Zoo</h1>
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-8">Sebbes Zoo</h1>
         <div className="text-xl text-zoo-turquoise/90 mb-8">Laddar djur...</div>
         {/* Bouncing Dots Animation */}
         <div className="flex items-center gap-4">
@@ -100,7 +100,7 @@ export default function HomePage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <h1 className="text-5xl md:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-8">Sebbes Zoo</h1>
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-8">Sebbes Zoo</h1>
         <div className="text-xl text-red-500 mb-8">Ett fel uppstod: {error}</div>
         <button 
           onClick={() => window.location.reload()} 
@@ -115,9 +115,9 @@ export default function HomePage() {
   return (
     <div className="flex flex-col items-center py-8">
       {/* Page Header with Zoo Branding */}
-      <h1 className="text-5xl md:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-4 flex items-center justify-center gap-4">
-        Sebbes Zoo
-        <img src="./caretaker.png" alt="Caretaker" className="w-16 md:w-20" />
+      <h1 className="text-2xl sm:text-5xl lg:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <span>Sebbes Zoo</span>
+        <img src="./caretaker.png" alt="Caretaker" className="w-16 md:w-20 order-first sm:order-none" />
       </h1>
       <p className="text-xl md:text-2xl text-zoo-turquoise/90 mb-8 text-center max-w-2xl">
         Välkommen till zoo:t! Håll dina djur mätta och glada.
