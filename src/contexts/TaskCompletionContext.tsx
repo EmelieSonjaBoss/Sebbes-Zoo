@@ -31,9 +31,9 @@ export function TaskCompletionProvider({ children }: { children: React.ReactNode
   const { canGiveMedication } = useMedication();
 
 
-  // Check if all tasks are completed
+  // Check if all tasks are completed - this is what determines when to show the celebration alert
   const checkTaskCompletion = () => {
-    // Ensure all required functions are available
+    // Make sure we have animals loaded before checking anything
     if (animals.length === 0) {
       console.log("⚠️ Task Completion: No animals loaded yet");
       return false;

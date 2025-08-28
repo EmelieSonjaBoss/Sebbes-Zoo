@@ -34,7 +34,7 @@ import { getAnimalImageStyle } from "../utils/imagePositioning";
 import type { AnimalDetail } from "../services/animals";
 
 export default function AnimalsPage() {
-  // Get animals data from context
+  // Get all the data we need from our contexts
   const { animals, loading, error } = useAnimals();
   const { getHungerStatus } = useFeeding();
   const { initializeRandomState } = useCleaning();
@@ -72,7 +72,7 @@ export default function AnimalsPage() {
     <div className="flex flex-col items-center">
       <h2 className="text-3xl md:text-5xl font-bold text-zoo-turquoise mb-8 drop-shadow-sm">Djuren</h2>
       
-      {/* Animals Grid */}
+      {/* Animals Grid - This grid centers single animals on the last row */}
       <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full place-content-center">
         {animals.map((animal: AnimalDetail) => {
           const hungerStatus = getHungerStatus(animal.id, "list");

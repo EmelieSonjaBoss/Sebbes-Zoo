@@ -33,12 +33,13 @@ import SolidButton from "../components/SolidButton";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
 
 export default function HomePage() {
-  // Get animals data from context
+  // Get all the data we need from our contexts
   const { animals, loading, error } = useAnimals();
   const [hungerCounts, setHungerCounts] = useState({ hungry: 0, soon: 0 });
   const [medicationCounts, setMedicationCounts] = useState({ needMedication: 0, wantLove: 0 });
   const [lastUpdate, setLastUpdate] = useState(Date.now());
 
+  // These functions help us check animal status
   const { getHungerStatus } = useFeeding();
   const { canGiveMedication } = useMedication();
   const { getLoveLevel } = useLove();
@@ -158,6 +159,7 @@ export default function HomePage() {
 
 
       {/* Animal Status Dashboard - Miniature Cards */}
+      {/* This grid uses 3 columns on mobile and 5 on desktop for even rows */}
       <div className="w-full max-w-6xl">
         <h2 className="text-2xl font-bold text-zoo-turquoise mb-6 text-center">Djurens Status</h2>
         <div className="grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">

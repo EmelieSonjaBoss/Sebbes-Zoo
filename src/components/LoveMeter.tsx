@@ -16,10 +16,14 @@ interface LoveMeterProps {
 }
 
 export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
+  // Get all the love-related functions from our context
   const { giveLove, getLovePercentage, isLoveFull } = useLove();
+  
+  // State for showing bite alerts when animals get feisty
   const [showBiteAlert, setShowBiteAlert] = useState(false);
   const [biteMessage, setBiteMessage] = useState("");
 
+  // Calculate how much love this animal has
   const lovePercentage = getLovePercentage(animalId);
   const isFull = isLoveFull(animalId);
 
@@ -29,7 +33,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
     const result = giveLove(animalId);
     
     if (result.bitten) {
-      // Check if it's a serious bite (50% chance)
+      // Check if it's a serious bite (30% chance - animals can be unpredictable!)
       const isSeriousBite = Math.random() < 0.3;
       
       if (isSeriousBite) {

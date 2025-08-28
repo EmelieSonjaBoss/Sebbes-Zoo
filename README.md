@@ -1,64 +1,129 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/wHj4KLdN)
-# The Zoo
+#  Sebbes Zoo
 
-I denna inlämningsuppgift kommer ni att bygga ett zoo. Zoo:t har ett antal djur som kommer behöva matas. 
+Welcome to Sebbes Zoo - an engaging zoo management app! 
+Get ready for a playful, interactive experience where you get to be a caretaker for some cute (and occasionally mischievous) animals. Built with React, TypeScript, and Tailwind CSS, this app turns zoo keeping into a playful game: feed your animals, clean their enclosures, give medicine and pets... just watch out for those sharp teeth!
 
-Er uppgift kommer att göra en startsida till zoo:t. Denna bör vara väl genomtänkt grafiskt, ha en tydlig uppgyggnad
-och använda sig av så många css-tekniker ni har lärt er som möjligt. 
+##  Key features
 
-På startsidan skall det någonstans finnas en länk till en djur-sida där besökare kan se vilka djur som finns och en
-kort beskrivning av varje djur tillsammans med en bild. Tyvärr har några av djurens bilder blivit fel och dessa behöver
-ni hantera på ett bra sätt. 
+###  Core Animal Management
+- **Feeding System**: Feed animals on a 4-hour schedule.
+- **Cleaning System**: Keep enclosures clean with randomized challenges.
+- **Medication System**: Administer medicine with a 6-hour cooldown.
+- **Love System**: Build relationships through a love meter... but watch out, not all animals like human affection!
 
-När en användare klickar på ett djur kommer användaren till en djur-sida där bara ett djur presenteras. Här kommer det
-finnas mer information om djuret än det fanns på översiktssidan. Presentationen bör fortfarande hanteras på ett bra sätt
-genom olika css-tekniker som ni har lärt er. 
+###  Smart Status Tracking
+- **Hunger Status**: Real-time tracking with visual indicators (fed, soon hungry, hungry) - hungry animals need attention!
+- **Cleaning Status**: Monitor enclosure cleanliness.
+- **Medication Needs**: Track which animals require medicine (pill badges make it easy to spot).
+- **Love Levels**: 4-step love meter with automatic decay.
 
-På djursidan kommer det att finnas en knapp för att mata ett djur. Följande regler gäller för matningen av ett djur:
+###  User Experience
+- **Welcome System**: A friendly welcome for first-time visitors.
+- **Global Completion Alerts**: Celebrate when all tasks are done!
+- **Responsive Design**: Works well on desktop, tablet, and mobile.
+- **PWA Support**: Installable app that works offline.
 
-- Om ett djur inte har fått mat på fyra timmar skall knappen Mata gå att klicka på.
-- Om ett djur har fått mat inom fyra timmar skall knappen vara oklickbar.
-- När ett djur inte har fått mat på tre timmar skall en indikation på att djuret snart behöver matas visas.
+## Technical Implementation
 
-På översiktssidan för djuren skall det också vara synligt om ett djur är mätt, hungrigt eller i desperat behov av mat. 
-Men på denna översiktssida är tiderna lite annorlunda än för detaljsidan. Här gäller
+### Architecture
+- **React 18** with TypeScript for type safety
+- **Context API** for global state management
+- **React Router** with layouts and child routes
+- **Tailwind CSS** for responsive styling
 
-- Om ett djur inte fått mat på tre timmar skall det visas en varning om att djuret snart behöver mat. 
-- Om ett djur inte har fått mat på fem timmar skall det visas en notis om att nu behöver djuret matas. 
+### State Management
+- **FeedingContext**: Manages feeding timestamps and hunger calculations
+- **CleaningContext**: Handles enclosure cleaning states and randomization
+- **MedicationContext**: Tracks medication cooldowns and needs
+- **LoveContext**: Manages love levels and bite mechanics
+- **TaskCompletionContext**: Monitors overall task completion
+- **WelcomeContext**: Handles first-time user experience
 
-Exakt hur ni löser detta kommer att vara upp till er. Men, stäm av er lösning med mig så att jag kan komma med
-förslag eller idéer om hur ni skulle kunna göra den annorlunda vid behov. 
+### Data Persistence
+- **localStorage** for all game state persistence
+- **API Integration** for initial animal data fetching
+- **Offline Support** through service worker caching
 
-Djuren finns på följande url: https://animals.azurewebsites.net/api/animals
+##  How to Play (The Fun Way)
 
-## Betygskriterier
+###  Feeding Rules
+- Animals can be fed every 4 hours (they have regular eating schedules!).
+- Status changes: fed → soon hungry (3h) → hungry (5h) - keep an eye on their hunger levels
+- Visual indicators through color-coded borders and badges.
 
-### Betyg G
+###  Cleaning System
+- Enclosures become dirty over time (it's just how things work!).
+- Randomized initial states for varied gameplay.
+- Persistent cleaning timestamps.
 
-- Ni skall använda en router för att visa olika sidor i er applikation. 
-- I er routerlösning skall ni kunna använda olika koncept såsom layouts, child-routes och error-element korrekt.
-- Ni behöver visa en översiktssida för djuren där det går att klicka på ett djur. 
-- Ni skall kunna mata ett djur på djur-detaljsidan och spara tiden när djuret matades. 
-- Ni hanterar trasiga bild-länkar korrekt.
-- Ni behöver använda någon annan teknik än ren css för styling i denna uppgift. Det kan vara tailwind, scss, material ui eller någonting annat. 
+###  Medication System
+- Animals with medical needs require regular medication.
+- 6-hour cooldown between doses.
+- Visual pill badges for animals needing medicine (easy to identify who needs medicine)..
 
-### Betyg VG
+###  Love System
+- 4-step love meter (0-4) - from low to high affection.
+- 10% chance of being bitten when giving love (animals can be unpredictable!).
+- 5% chance of serious bite with special alert.
+- Love decays automatically every 10 minutes (needs regular attention)
 
-- Samtliga krav från betyg G skall vara uppfyllda. 
-- Ni behöver välja att antingen hämta data med hjälp av begreppet tjänster eller en custom hook. 
-- Ni behöver använda er av context istället för props för att kommunicera mellan komponenter. 
-- Ni behöver använda er av reducers istället för state för hanteringen av djur. 
-- När ni har matat ett djur och kommer tillbaka till djur-sidan skall eventuellt matningen nollställas, om rätt villkor angående tiderna här ovan stämmer. 
-- På översiktsidan skall djurens status presenteras på ett diskret sätt beroende på tiderna beskriva här ovan. 
-- Ni använder er av subtila animeringar vid klick på knappar, eventuellt sidladdningar och route-förändringar samt där ni känner att det behövs
+## Project Structure
 
-## Övrigt
+```
+src/
+├── components/         # Reusable UI components
+├── contexts/           # Global state management
+├── pages/              # Main application pages
+├── services/           # API integration and utilities
+├── layouts/            # Page layout components
+├── routes/             # Routing configuration
+└── utils/              # Helper functions
+```
 
-Kom ihåg att stämma av de idéer ni har med mig innan ni börjar koda. Ofta finns det någonting som behöver itereras några gånger och det är bra att göra
-detta innan ni kommer för långt i er tänkta lösning. 
+##  Start Your Zoo adventure
 
-Rita gärna upp er lösning så ni enklare förstår hur ni skall dela upp era komponenter och förstå hur kommunikationen mellan komponenter sker.
+###  What You'll Need
+- Node.js 18+ (runs the application)
+- npm or yarn (manages dependencies)
 
-Välj en teknik gällande css som ni antingen vill lära er mer om eller som ni tycker är rolig och håll er till ert val genom projektet, även om det verkar som att saker inte fungerar som ni vill. Det kan vi lösa tillsammans. 
+###  Let's Get This Zoo Running!
+```bash
+# Clone the repository
+git clone [repository-url]
 
-Ha roligt, skratta och lär er massor!
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+### Environment Variables
+Create a `.env` file in the root directory:
+```env
+VITE_API_BASE=https://animals.azurewebsites.net/api
+```
+
+## API Integration
+
+The application integrates with the zoo animals API:
+- **Base URL**: `https://animals.azurewebsites.net/api`
+- **Endpoints**: `/animals` (list), `/animals/:id` (details)
+- **Data Fields**: Complete animal information including medical needs
+
+##  PWA Features
+
+- **Web App Manifest**: App metadata and icons.
+- **Service Worker**: Offline caching and background sync.
+- **Install Prompt**: Native app installation.
+- **Offline Support**: Core functionality works without internet.
+
+
+
+## License
+
+This project is created as a school assignment as part of a React framework course.
+
