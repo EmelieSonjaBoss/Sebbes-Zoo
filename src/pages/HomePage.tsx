@@ -160,7 +160,7 @@ export default function HomePage() {
       {/* Animal Status Dashboard - Miniature Cards */}
       <div className="w-full max-w-6xl">
         <h2 className="text-2xl font-bold text-zoo-turquoise mb-6 text-center">Djurens Status</h2>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 md:gap-4">
+        <div className="grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-4">
           {animals.map(animal => (
             <Link
               key={animal.id}
@@ -176,7 +176,7 @@ export default function HomePage() {
                   className="rounded-full border-2 border-zoo-turquoise/60 object-cover aspect-square bg-white mx-auto group-hover:scale-110 transition"
                   style={getAnimalImageStyle(animal.id)}
                   onError={e => {
-                    (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg";
+                    (e.currentTarget as HTMLImageElement).src = "/fallback-img.png";
                   }}
                 />
                 <HungerBadge status={getHungerStatus(animal.id, "home")} />

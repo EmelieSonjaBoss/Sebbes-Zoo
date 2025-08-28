@@ -15,6 +15,7 @@
 import { Link, Outlet } from "react-router-dom";
 import GlobalCompletionAlert from "../components/GlobalCompletionAlert";
 import WelcomeAlert from "../components/WelcomeAlert";
+import PWAInstallPrompt from "../components/PWAInstallPrompt";
 
 export default function RootLayout() {
   return (
@@ -47,6 +48,9 @@ export default function RootLayout() {
       
       {/* Welcome Alert - Shows to first-time visitors */}
       <WelcomeAlert />
+      
+      {/* PWA Install Prompt - Shows when app can be installed */}
+      <PWAInstallPrompt />
     </div>
   );
 } 

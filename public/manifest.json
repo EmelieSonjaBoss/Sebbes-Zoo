@@ -1,0 +1,41 @@
+{
+  "name": "Sebbes Zoo",
+  "short_name": "Zoo",
+  "description": "Ta hand om dina djur i Sebbes Zoo! Mata dem, städa deras inhägnader, ge medicin och kärlek.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8bd61",
+  "theme_color": "#f8bd61",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "sv",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    {
+      "src": "/bucket.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/caretaker.png", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/screenshot-narrow.png",
+      "sizes": "720x1280", 
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ]
+}

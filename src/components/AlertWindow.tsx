@@ -25,9 +25,9 @@ export default function AlertWindow({
   icon, 
   title, 
   message, 
-  buttonText = "Okej",
+  buttonText = "Stäng",
   autoHide = false,
-  autoHideDelay = 5000
+  autoHideDelay = 6000
 }: AlertWindowProps) {
   
   // Auto-hide functionality
@@ -62,12 +62,12 @@ export default function AlertWindow({
         </p>
         
         {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition text-lg font-medium"
-        >
-          {buttonText}
-        </button>
+                            <button
+                      onClick={onClose}
+                      className="px-6 py-3 rounded-4xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 text-lg font-medium bg-red-500 text-white hover:bg-red-600"
+                    >
+                      {buttonText}
+                    </button>
       </div>
     </div>,
     document.body

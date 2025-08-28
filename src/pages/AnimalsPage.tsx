@@ -31,6 +31,7 @@ import FeedingButton from "../components/FeedingButton";
 import CleaningButton from "../components/CleaningButton";
 import MedicationBadge from "../components/MedicationBadge";
 import { getAnimalImageStyle } from "../utils/imagePositioning";
+import type { AnimalDetail } from "../services/animals";
 
 export default function AnimalsPage() {
   // Get animals data from context
@@ -42,7 +43,7 @@ export default function AnimalsPage() {
   // This runs once per animal to create varied starting conditions
   useEffect(() => {
     if (animals.length > 0) {
-      animals.forEach(animal => {
+      animals.forEach((animal: AnimalDetail) => {
         initializeRandomState(animal.id);
       });
     }
@@ -72,8 +73,8 @@ export default function AnimalsPage() {
       <h2 className="text-3xl md:text-5xl font-bold text-zoo-turquoise mb-8 drop-shadow-sm">Djuren</h2>
       
       {/* Animals Grid */}
-      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full">
-        {animals.map(animal => {
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full place-content-center">
+        {animals.map((animal: AnimalDetail) => {
           const hungerStatus = getHungerStatus(animal.id, "list");
 
           return (
@@ -92,7 +93,7 @@ export default function AnimalsPage() {
                     className={`rounded-full border-4 ${getBorderColor(hungerStatus)} object-cover aspect-square bg-white transform group-hover:scale-105 transition`}
                     style={getAnimalImageStyle(animal.id)}
                     onError={e => {
-                      (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg";
+                      (e.currentTarget as HTMLImageElement).src = "/fallback-img.png";
                     }}
                   />
                   <HungerBadge status={hungerStatus} />

@@ -96,7 +96,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
         title={biteMessage.includes("allvarligt") ? "Akutvård behövs!" : "Ouch!"}
         message={biteMessage}
         autoHide={true}
-        autoHideDelay={biteMessage.includes("allvarligt") ? 4000 : 3000}
+        autoHideDelay={biteMessage.includes("allvarligt") ? 5000 : 4000}
       />
 
       {/* Red Flash Effect - Full Viewport */}

@@ -52,17 +52,15 @@ const animalImagePositions: Record<number, { objectPosition: string }> = {
   // Animal ID 7 (Stickan): face needs to go right
   7: { objectPosition: "10% center" },
   
-  // Animal ID 8: face needs to go left
-  8: { objectPosition: "80%" },
+ 
   
   // Animal ID 9: face needs to go right AND down
-  9: { objectPosition: "90% 0%" },
+  9: { objectPosition: "80% 0%" },
   
   // Animal ID 10: face needs to go left
   10: { objectPosition: "80%" },
   
-  // Animal ID 13: face needs to go left
-  13: { objectPosition: "80%" },
+
 };
 
 /**

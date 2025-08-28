@@ -117,7 +117,7 @@ export default function AnimalDetailPage() {
   return (
     <div className="flex flex-col items-center">
       {/* Navigation Buttons */}
-      <div className="flex gap-4 mb-6">
+      <div className="flex gap-10 mb-6">
         <SolidButton to="/animals" variant="primary">
           Till inhägnaderna
         </SolidButton>
@@ -148,7 +148,7 @@ export default function AnimalDetailPage() {
             className={`rounded-full border-4 ${getBorderColor(hungerStatus)} object-cover aspect-square bg-white`}
             style={getAnimalImageStyle(animal.id)}
             onError={e => {
-              (e.currentTarget as HTMLImageElement).src = "/fallback-image.jpg";
+              (e.currentTarget as HTMLImageElement).src = "/fallback-img.png";
             }}
           />
           <HungerBadge status={hungerStatus} />

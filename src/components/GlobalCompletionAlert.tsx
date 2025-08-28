@@ -22,8 +22,7 @@ export default function GlobalCompletionAlert() {
         </div>
       }
       title="Perfekt jobbat!"
-      message="Du har slutfört alla dina uppgifter! Dina djur är glada och nöjda!"
-      buttonText="Fantastiskt!"
+      message="Du har slutfört alla dina uppgifter! Dina djur är glada och nöjda! Kom tillbaka senare för att ta hand om dem igen!"
       autoHide={true}
       autoHideDelay={7000}
     />
