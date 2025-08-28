@@ -102,7 +102,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       {/* Red Flash Effect - Full Viewport */}
       {showBiteAlert && createPortal(
         <div 
-          className="fixed top-0 left-0 right-0 bottom-0 w-screen h-screen bg-red-500/40 animate-[fadeInOut2s_2s_ease-in-out] pointer-events-none" 
+          className="fixed top-0 left-0 right-0 bottom-0 w-screen h-screen bg-red-500/40 animate-[fadeInOut1s_5s_ease-in-out] pointer-events-none" 
           style={{ 
             position: 'fixed',
             top: 0,
