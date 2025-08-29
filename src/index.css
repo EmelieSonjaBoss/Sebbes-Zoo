@@ -29,7 +29,7 @@
   --font-zoo: "Fredoka", sans-serif;
 
   /* Custom xs breakpoint */
-  --breakpoint-xs: 22.5rem; /* 360px */
+  --breakpoint-xs: 25rem; /* 400px */
 }
 
 @layer base {

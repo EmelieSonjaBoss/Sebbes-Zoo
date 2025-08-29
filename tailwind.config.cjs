@@ -3,7 +3,7 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        xs: '360px', // Custom extra-small breakpoint
+        xs: '400px', // Custom extra-small breakpoint
       },
     },
   },

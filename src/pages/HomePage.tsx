@@ -20,12 +20,10 @@
  * - Hunger counts update automatically without page refresh
  */
 
-import { useEffect, useState } from "react";
+
 import { Link } from "react-router-dom";
-import { useFeeding } from "../contexts/FeedingContext";
 import { useAnimals } from "../contexts/AnimalsContext";
-import { useMedication } from "../contexts/MedicationContext";
-import { useLove } from "../contexts/LoveContext";
+import { useAnimalStats } from "../hooks/useAnimalStats";
 
 import HungerBadge from "../components/HungerBadge";
 import SolidButton from "../components/SolidButton";
@@ -35,50 +33,12 @@ import { getAnimalImageStyle } from "../utils/imagePositioning";
 export default function HomePage() {
   // Get all the data we need from our contexts
   const { animals, loading, error } = useAnimals();
-  const [hungerCounts, setHungerCounts] = useState({ hungry: 0, soon: 0 });
-  const [medicationCounts, setMedicationCounts] = useState({ needMedication: 0, wantLove: 0 });
-  const [lastUpdate, setLastUpdate] = useState(Date.now());
 
-  // These functions help us check animal status
-  const { getHungerStatus } = useFeeding();
-  const { canGiveMedication } = useMedication();
-  const { getLoveLevel } = useLove();
+  // Get animal statistics using custom hook
+  const { hungerCounts, medicationCounts, getHungerStatus } = useAnimalStats(animals);
 
 
-  // Update hunger counts and force re-render every minute
-  // This ensures the dashboard shows real-time information including individual animal status
-  useEffect(() => {
-    if (animals.length === 0) return;
 
-    const updateEverything = () => {
-      // Update the counts
-      const hungry = animals.filter(animal => getHungerStatus(animal.id, "home") === "hungry").length;
-      const soon = animals.filter(animal => getHungerStatus(animal.id, "home") === "soon").length;
-      setHungerCounts({ hungry, soon });
-      
-      // Calculate medication and love counts
-      // For medication: count animals that actually need medicine AND can receive it
-      const needMedication = animals.filter(animal => 
-        animal.medicine !== "Inga" && canGiveMedication(animal.id)
-      ).length;
-      const wantLove = animals.filter(animal => getLoveLevel(animal.id) < 2).length;
-      setMedicationCounts({ needMedication, wantLove });
-      
-
-      
-      // Force a re-render by updating a timestamp state
-      // This will make all individual animal hunger statuses update automatically
-      setLastUpdate(Date.now());
-    };
-
-    // Update immediately
-    updateEverything();
-
-    // Update every minute (60000 milliseconds) for more responsive hunger status
-    const interval = setInterval(updateEverything, 60000);
-
-    return () => clearInterval(interval);
-  }, [animals, getHungerStatus, canGiveMedication, getLoveLevel, lastUpdate]);
 
   // Loading state with animated dots
   if (loading) {
@@ -105,6 +65,7 @@ export default function HomePage() {
         <button 
           onClick={() => window.location.reload()} 
           className="px-6 py-3 bg-zoo-turquoise text-white rounded-lg hover:bg-zoo-turquoise/80 transition"
+          aria-label="Ladda om sidan för att försöka igen"
         >
           Försök igen
         </button>
@@ -168,6 +129,7 @@ export default function HomePage() {
               key={animal.id}
               to={`/animals/${animal.id}`}
               className="bg-white/70 backdrop-blur rounded-xl p-3 border border-zoo-turquoise/40 hover:shadow-md transition group relative hover:scale-105"
+              aria-label={`Visa detaljer för ${animal.name}`}
             >
               <div className="relative mb-2">
                 <img
