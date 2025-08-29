@@ -22,6 +22,17 @@ Get ready for a playful, interactive experience where you get to be a caretaker 
 - **Global Completion Alerts**: Celebrate when all tasks are done!
 - **Responsive Design**: Works well on desktop, tablet, and mobile.
 - **PWA Support**: Installable app that works offline.
+- **Sound Effects**: Immersive audio feedback for all interactions!
+- **Accessibility**: ARIA labels and screen reader support.
+
+###  Audio Experience 🎵
+- **Feeding Sounds**: `eating.mp3` plays when feeding animals
+- **Cleaning Sounds**: `broom-sweep.mp3` plays when cleaning enclosures
+- **Love Sounds**: `happy-ping.mp3` plays when giving love successfully
+- **Bite Sounds**: `ouchie.mp3` plays when animals bite (both regular and serious)
+- **Medication Sounds**: `happy-ping.mp3` plays when giving medicine
+- **Button Clicks**: `mouse-click.mp3` plays when closing alerts
+- **Volume Control**: All sounds set to 50% for comfortable listening
 
 ## Technical Implementation
 
@@ -38,6 +49,12 @@ Get ready for a playful, interactive experience where you get to be a caretaker 
 - **LoveContext**: Manages love levels and bite mechanics
 - **TaskCompletionContext**: Monitors overall task completion
 - **WelcomeContext**: Handles first-time user experience
+
+### Performance & Code Quality
+- **Custom Hooks**: `useAnimalStats` for optimized animal statistics
+- **Memoization**: Expensive calculations cached with `useMemo`
+- **Component Composition**: Reusable components with proper separation of concerns
+- **Error Handling**: Graceful fallbacks for failed API calls and broken images
 
 ### Data Persistence
 - **localStorage** for all game state persistence
@@ -59,13 +76,18 @@ Get ready for a playful, interactive experience where you get to be a caretaker 
 ###  Medication System
 - Animals with medical needs require regular medication.
 - 6-hour cooldown between doses.
-- Visual pill badges for animals needing medicine (easy to identify who needs medicine)..
+- Visual pill badges for animals needing medicine (easy to identify who needs medicine).
 
 ###  Love System
 - 4-step love meter (0-4) - from low to high affection.
-- 10% chance of being bitten when giving love (animals can be unpredictable!).
-- 5% chance of serious bite with special alert.
+- 15% chance of being bitten when giving love (animals can be unpredictable!).
+- 30% chance of serious bite with special alert and ambulance.
 - Love decays automatically every 10 minutes (needs regular attention)
+
+###  Sound & Feedback
+- **Immersive Audio**: Every action has satisfying sound feedback
+- **Visual Alerts**: Bite alerts with red flash effects and ambulance graphics
+- **Progress Indicators**: Love meters, hunger badges, and status updates
 
 ## Project Structure
 
@@ -73,11 +95,12 @@ Get ready for a playful, interactive experience where you get to be a caretaker 
 src/
 ├── components/         # Reusable UI components
 ├── contexts/           # Global state management
+├── hooks/              # Custom hooks (useAnimalStats)
 ├── pages/              # Main application pages
 ├── services/           # API integration and utilities
 ├── layouts/            # Page layout components
 ├── routes/             # Routing configuration
-└── utils/              # Helper functions
+└── utils/              # Helper functions (playSound, imagePositioning)
 ```
 
 ##  Start Your Zoo adventure
@@ -116,7 +139,7 @@ The application integrates with the zoo animals API:
 
 ##  PWA Features
 
-- **Web App Manifest**: App metadata and icons.
+- **Web App Manifest**: App metadata and icons (bucket.png for mobile, caretaker.png for desktop).
 - **Service Worker**: Offline caching and background sync.
 - **Install Prompt**: Native app installation.
 - **Offline Support**: Core functionality works without internet.
@@ -153,6 +176,33 @@ npm run deploy
 2. **GitHub Actions**: The workflow file (`.github/workflows/deploy.yml`) handles the build and deployment process
 
 3. **Base URL**: The app is configured with the correct base path for your repository name
+
+## Recent Updates & Improvements
+
+### 🎵 Sound System Implementation
+- Added comprehensive audio feedback for all user interactions
+- Implemented volume control (50% default) for comfortable listening
+- Created reusable `playSound` utility with error handling
+
+### ♿ Accessibility Enhancements
+- Added ARIA labels to interactive elements
+- Improved screen reader support
+- Enhanced keyboard navigation
+
+### 🚀 Performance Optimizations
+- Implemented `useMemo` for expensive calculations
+- Created custom `useAnimalStats` hook for better code organization
+- Optimized component re-renders
+
+### 🎨 UI/UX Improvements
+- Fixed responsive design issues on tiny screens
+- Improved button hover states and animations
+- Enhanced visual feedback for all interactions
+
+### 🔧 Technical Improvements
+- Fixed GitHub Pages deployment issues
+- Resolved PWA manifest and service worker paths
+- Improved error handling and fallbacks
 
 ## License
 
