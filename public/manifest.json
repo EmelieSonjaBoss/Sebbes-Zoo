@@ -24,13 +24,13 @@
       "purpose": "maskable"
     },
     {
-      "src": "./caretaker.png", 
+      "src": "./bucket.png", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./caretaker.png", 
+      "src": "./bucket.png", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
