@@ -104,7 +104,7 @@ export function LoveProvider({ children }: { children: ReactNode }) {
     }
 
     // Random biting mechanic (10% chance)
-    const isBitten = Math.random() < 0.15;
+    const isBitten = Math.random() < 0.10;
     
     if (isBitten) {
       // Animal bites - no love increase

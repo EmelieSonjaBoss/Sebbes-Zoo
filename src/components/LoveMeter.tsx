@@ -35,7 +35,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
     
     if (result.bitten) {
       // Play ouchie sound when bitten
-      playSound("./ouchie.mp3", 0.5);
+      playSound("./ouchie.mp3", 0.3);
       
       // Check if it's a serious bite (30% chance - animals can be unpredictable!)
       const isSeriousBite = Math.random() < 0.3;
