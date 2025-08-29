@@ -1,12 +1,12 @@
 // Service Worker Registration
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/fed24d-the-zoo-EmelieSonjaBoss/sw.js')
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
       .then((registration) => {
-        // Service worker registered successfully
+        console.log('Service Worker registered successfully');
       })
       .catch((registrationError) => {
-        // Service worker registration failed
+        console.log('Service Worker registration failed:', registrationError);
       });
   });
 }
