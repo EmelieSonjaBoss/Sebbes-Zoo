@@ -35,7 +35,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
     
     if (result.bitten) {
       // Play ouchie sound when bitten
-      playSound("./ouchie.mp3", 0.3);
+      playSound("/ouchie.mp3", 0.2);
       
       // Check if it's a serious bite (30% chance - animals can be unpredictable!)
       const isSeriousBite = Math.random() < 0.3;
@@ -51,7 +51,7 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       setShowBiteAlert(true);
     } else {
       // Play happy ping sound when love is given successfully
-      playSound("./happy-ping.mp3", 0.3);
+      playSound("/happy-ping.mp3", 0.3);
     }
   };
 
@@ -96,9 +96,9 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
         onClose={() => setShowBiteAlert(false)}
         icon={
           biteMessage.includes("allvarligt") ? (
-            <img src="./ambulance.png" alt="Ambulance" className="w-24 h-24 mx-auto" />
+            <img src="/ambulance.png" alt="Ambulance" className="w-24 h-24 mx-auto" />
           ) : (
-            <img src="./caretaker-sad.png" alt="Sad Caretaker" className="w-24 h-24 mx-auto" />
+            <img src="/caretaker-sad.png" alt="Sad Caretaker" className="w-24 h-24 mx-auto" />
           )
         }
         title={biteMessage.includes("allvarligt") ? "Akutvård behövs!" : "Ouch!"}

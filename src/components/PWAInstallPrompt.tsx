@@ -62,7 +62,7 @@ export default function PWAInstallPrompt() {
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-white rounded-xl shadow-2xl border-2 border-zoo-turquoise p-4 z-50">
       <div className="flex items-start gap-3">
         <div className="flex-shrink-0">
-          <img src="./bucket.png" alt="Zoo Bucket" className="w-12 h-12" />
+                                           <img src="/bucket.png" alt="Zoo Bucket" className="w-12 h-12" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="text-lg font-bold text-zoo-accent mb-1">

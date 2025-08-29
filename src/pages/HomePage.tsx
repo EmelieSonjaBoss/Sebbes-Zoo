@@ -78,7 +78,7 @@ export default function HomePage() {
       {/* Page Header with Zoo Branding */}
       <h1 className="text-2xl sm:text-5xl lg:text-7xl font-extrabold text-zoo-turquoise drop-shadow-sm mb-4 flex flex-col sm:flex-row items-center justify-center gap-4">
         <span>Sebbes Zoo</span>
-        <img src="./caretaker.png" alt="Caretaker" className="w-16 md:w-20 order-first sm:order-none" />
+        <img src="/caretaker.png" alt="Caretaker" className="w-16 md:w-20 order-first sm:order-none" />
       </h1>
       <p className="text-xl md:text-2xl text-zoo-turquoise/90 mb-8 text-center max-w-2xl">
         Välkommen till zoo:t! Håll dina djur mätta och glada.
@@ -140,7 +140,7 @@ export default function HomePage() {
                   className="rounded-full border-2 border-zoo-turquoise/60 object-cover aspect-square bg-white mx-auto group-hover:scale-110 transition"
                   style={getAnimalImageStyle(animal.id)}
                   onError={e => {
-                    (e.currentTarget as HTMLImageElement).src = "./fallback-img.png";
+                    (e.currentTarget as HTMLImageElement).src = "/fallback-img.png";
                   }}
                 />
                 <HungerBadge status={getHungerStatus(animal.id, "home")} />

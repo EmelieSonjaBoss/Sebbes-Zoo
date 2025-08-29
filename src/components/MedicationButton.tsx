@@ -31,7 +31,7 @@ export default function MedicationButton({ animalId, animalName, requiresMedicin
 
   const handleMedication = () => {
     if (canMedicate) {
-      playSound("./pill-bottle.mp3", 0.5);
+      playSound("/pill-bottle.mp3", 0.5);
       giveMedication(animalId);
     }
   };

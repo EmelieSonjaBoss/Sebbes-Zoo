@@ -5,11 +5,20 @@
  * Uses the TaskCompletionContext to manage global state.
  */
 
+import React from "react";
 import { useTaskCompletion } from "../contexts/TaskCompletionContext";
 import AlertWindow from "./AlertWindow";
+import { playSound } from "../utils/playSound";
 
 export default function GlobalCompletionAlert() {
   const { showCompletionAlert, setShowCompletionAlert } = useTaskCompletion();
+
+  // Play fanfare sound when the completion alert becomes visible
+  React.useEffect(() => {
+    if (showCompletionAlert) {
+      playSound("/fanfare.mp3", 0.5);
+    }
+  }, [showCompletionAlert]);
 
   return (
     <AlertWindow
@@ -17,7 +26,7 @@ export default function GlobalCompletionAlert() {
       onClose={() => setShowCompletionAlert(false)}
       icon={
         <div className="flex items-center justify-center gap-4">
-          <img src="./caretaker.png" alt="Happy Caretaker" className="w-20 h-20" />
+                                           <img src="/caretaker.png" alt="Happy Caretaker" className="w-20 h-20" />
           <div className="text-4xl">🌟</div>
         </div>
       }

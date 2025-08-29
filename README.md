@@ -1,7 +1,7 @@
 #  Sebbes Zoo
 
 Welcome to Sebbes Zoo - an engaging zoo management app! 
-Get ready for a playful, interactive experience where you get to be a caretaker for some cute (and occasionally mischievous) animals. Built with React, TypeScript, and Tailwind CSS, this app turns zoo keeping into a playful game: feed your animals, clean their enclosures, give medicine and pets... just watch out for those sharp teeth!
+Get ready for a playful, interactive experience where you get to be a caretaker for some cute animals. Built with React, TypeScript, and Tailwind CSS, this app turns zoo keeping into a playful game: feed your animals, clean their enclosures, give medicine and pets... just watch out for those sharp teeth!
 
 ##  Key features
 
@@ -25,14 +25,6 @@ Get ready for a playful, interactive experience where you get to be a caretaker 
 - **Sound Effects**: Immersive audio feedback for all interactions!
 - **Accessibility**: ARIA labels and screen reader support.
 
-###  Audio Experience 🎵
-- **Feeding Sounds**: `eating.mp3` plays when feeding animals
-- **Cleaning Sounds**: `broom-sweep.mp3` plays when cleaning enclosures
-- **Love Sounds**: `happy-ping.mp3` plays when giving love successfully
-- **Bite Sounds**: `ouchie.mp3` plays when animals bite (both regular and serious)
-- **Medication Sounds**: `happy-ping.mp3` plays when giving medicine
-- **Button Clicks**: `mouse-click.mp3` plays when closing alerts
-- **Volume Control**: All sounds set to 50% for comfortable listening
 
 ## Technical Implementation
 
@@ -109,7 +101,7 @@ src/
 - Node.js 18+ (runs the application)
 - npm or yarn (manages dependencies)
 
-###  Let's Get This Zoo Running!
+
 ```bash
 # Clone the repository
 git clone [repository-url]
@@ -144,67 +136,8 @@ The application integrates with the zoo animals API:
 - **Install Prompt**: Native app installation.
 - **Offline Support**: Core functionality works without internet.
 
-## Deployment
-
-### GitHub Pages
-
-This application is configured for deployment on GitHub Pages. The deployment is automated using GitHub Actions.
-
-#### Automatic Deployment
-- Every push to the `main` branch automatically triggers a deployment
-- The app is built and deployed to GitHub Pages
-- Your app will be available at: `https://[your-username].github.io/fed24d-the-zoo-EmelieSonjaBoss/`
-
-#### Manual Deployment
-If you prefer to deploy manually:
-
-```bash
-# Build the project
-npm run build
-
-# Deploy to GitHub Pages
-npm run deploy
-```
-
-#### Setup Requirements
-1. **Repository Settings**: Enable GitHub Pages in your repository settings
-   - Go to Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `gh-pages` (created automatically)
-   - Folder: `/ (root)`
-
-2. **GitHub Actions**: The workflow file (`.github/workflows/deploy.yml`) handles the build and deployment process
-
-3. **Base URL**: The app is configured with the correct base path for your repository name
-
-## Recent Updates & Improvements
-
-### 🎵 Sound System Implementation
-- Added comprehensive audio feedback for all user interactions
-- Implemented volume control (50% default) for comfortable listening
-- Created reusable `playSound` utility with error handling
-
-### ♿ Accessibility Enhancements
-- Added ARIA labels to interactive elements
-- Improved screen reader support
-- Enhanced keyboard navigation
-
-### 🚀 Performance Optimizations
-- Implemented `useMemo` for expensive calculations
-- Created custom `useAnimalStats` hook for better code organization
-- Optimized component re-renders
-
-### 🎨 UI/UX Improvements
-- Fixed responsive design issues on tiny screens
-- Improved button hover states and animations
-- Enhanced visual feedback for all interactions
-
-### 🔧 Technical Improvements
-- Fixed GitHub Pages deployment issues
-- Resolved PWA manifest and service worker paths
-- Improved error handling and fallbacks
 
 ## License
 
-This project is created as a school assignment as part of a React framework course.
+This project is created as a school assignment as part of a React framework course by Emelie Boss.
 

@@ -17,7 +17,7 @@ export default function WelcomeAlert() {
       onClose={handleWelcomeClose}
       icon={
         <div className="flex items-center justify-center">
-          <img src="./bucket.png" alt="Zoo Bucket" className="w-24 h-24" />
+                                           <img src="/bucket.png" alt="Zoo Bucket" className="w-24 h-24" />
         </div>
       }
       title="Välkommen till Sebbes Zoo!"

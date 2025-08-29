@@ -37,7 +37,7 @@ export default function FeedingButton({ animalId, animalName, className = "" }: 
     e.preventDefault(); // Prevent navigation when clicking the feed button
     e.stopPropagation(); // Prevent event bubbling
 
-    playSound("./eating.mp3", 0.5);
+    playSound("/eating.mp3", 0.5);
 
     feedAnimal(animalId);
   };

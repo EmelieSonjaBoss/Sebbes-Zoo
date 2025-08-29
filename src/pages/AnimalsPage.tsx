@@ -92,8 +92,8 @@ export default function AnimalsPage() {
                     height={140}
                     className={`rounded-full border-4 ${getBorderColor(hungerStatus)} object-cover aspect-square bg-white transform group-hover:scale-105 transition`}
                     style={getAnimalImageStyle(animal.id)}
-                    onError={e => {
-                      (e.currentTarget as HTMLImageElement).src = "./fallback-img.png";
+                                                                                                                                                           onError={e => {
+                      (e.currentTarget as HTMLImageElement).src = "/fallback-img.png";
                     }}
                   />
                   <HungerBadge status={hungerStatus} />

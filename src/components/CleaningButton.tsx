@@ -37,7 +37,7 @@ export default function CleaningButton({ animalId, animalName, className = "" }:
     e.preventDefault(); // Prevent navigation when clicking the clean button
     e.stopPropagation(); // Prevent event bubbling
     
-    playSound("./broom-sweep.mp3", 0.5);
+    playSound("/broom-sweep.mp3", 0.5);
     cleanEnclosure(animalId);
   };
 

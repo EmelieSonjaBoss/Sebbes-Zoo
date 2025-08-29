@@ -1,16 +1,15 @@
 // Service Worker for Sebbes Zoo PWA
 const CACHE_NAME = 'sebbes-zoo-v1';
-const BASE_PATH = '/fed24d-the-zoo-EmelieSonjaBoss';
 const urlsToCache = [
-  `${BASE_PATH}/`,
-  `${BASE_PATH}/index.html`,
-  `${BASE_PATH}/manifest.json`,
-  `${BASE_PATH}/bucket.png`,
-  `${BASE_PATH}/caretaker.png`,
-  `${BASE_PATH}/fallback-img.png`,
-  `${BASE_PATH}/ambulance.png`,
-  `${BASE_PATH}/caretaker-sad.png`,
-  `${BASE_PATH}/screenshot.jpg`
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/bucket.png',
+  '/caretaker.png',
+  '/fallback-img.png',
+  '/ambulance.png',
+  '/caretaker-sad.png',
+  '/screenshot.jpg'
 ];
 
 // Install event - cache resources
