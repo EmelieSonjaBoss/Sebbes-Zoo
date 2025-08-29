@@ -18,6 +18,7 @@
  */
 
 import { useFeeding } from "../contexts/FeedingContext";
+import { playSound } from "../utils/playSound";
 
 type FeedingButtonProps = {
   animalId: number;
@@ -35,6 +36,9 @@ export default function FeedingButton({ animalId, animalName, className = "" }: 
   const handleFeed = (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigation when clicking the feed button
     e.stopPropagation(); // Prevent event bubbling
+
+    playSound("./eating.mp3", 0.5);
+
     feedAnimal(animalId);
   };
 

@@ -6,6 +6,7 @@
  */
 
 import { useMedication } from "../contexts/MedicationContext";
+import { playSound } from "../utils/playSound";
 
 interface MedicationButtonProps {
   animalId: number;
@@ -30,6 +31,7 @@ export default function MedicationButton({ animalId, animalName, requiresMedicin
 
   const handleMedication = () => {
     if (canMedicate) {
+      playSound("./pill-bottle.mp3", 0.5);
       giveMedication(animalId);
     }
   };

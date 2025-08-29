@@ -18,6 +18,7 @@
  */
 
 import { useCleaning } from "../contexts/CleaningContext";
+import { playSound } from "../utils/playSound";
 
 type CleaningButtonProps = {
   animalId: number;
@@ -35,6 +36,8 @@ export default function CleaningButton({ animalId, animalName, className = "" }:
   const handleClean = (e: React.MouseEvent) => {
     e.preventDefault(); // Prevent navigation when clicking the clean button
     e.stopPropagation(); // Prevent event bubbling
+    
+    playSound("./broom-sweep.mp3", 0.5);
     cleanEnclosure(animalId);
   };
 

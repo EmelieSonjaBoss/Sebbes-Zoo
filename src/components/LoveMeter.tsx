@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useLove } from "../contexts/LoveContext";
 import { createPortal } from "react-dom";
 import AlertWindow from "./AlertWindow";
+import { playSound } from "../utils/playSound";
 
 interface LoveMeterProps {
   animalId: number;
@@ -33,6 +34,9 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
     const result = giveLove(animalId);
     
     if (result.bitten) {
+      // Play ouchie sound when bitten
+      playSound("./ouchie.mp3", 0.5);
+      
       // Check if it's a serious bite (30% chance - animals can be unpredictable!)
       const isSeriousBite = Math.random() < 0.3;
       
@@ -45,9 +49,9 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
       }
       
       setShowBiteAlert(true);
-      
-      // Auto-hide alert after 6 seconds for serious bites, 5 for regular
-      setTimeout(() => setShowBiteAlert(false), isSeriousBite ? 6000 : 5000);
+    } else {
+      // Play happy ping sound when love is given successfully
+      playSound("./happy-ping.mp3", 0.3);
     }
   };
 
@@ -100,13 +104,13 @@ export default function LoveMeter({ animalId, animalName }: LoveMeterProps) {
         title={biteMessage.includes("allvarligt") ? "Akutvård behövs!" : "Ouch!"}
         message={biteMessage}
         autoHide={true}
-        autoHideDelay={biteMessage.includes("allvarligt") ? 5000 : 4000}
+        autoHideDelay={biteMessage.includes("allvarligt") ? 6000 : 5000}
       />
 
       {/* Red Flash Effect - Full Viewport */}
       {showBiteAlert && createPortal(
         <div 
-          className="fixed top-0 left-0 right-0 bottom-0 w-screen h-screen bg-red-500/40 animate-[fadeInOut1s_5s_ease-in-out] pointer-events-none" 
+          className="fixed top-0 left-0 right-0 bottom-0 w-screen h-screen bg-red-500/40 animate-[fadeInOut1s_6s_ease-in-out] pointer-events-none" 
           style={{ 
             position: 'fixed',
             top: 0,
