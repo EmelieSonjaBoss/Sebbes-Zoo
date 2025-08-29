@@ -136,6 +136,9 @@ The application integrates with the zoo animals API:
 - **Install Prompt**: Native app installation.
 - **Offline Support**: Core functionality works without internet.
 
+## Live Demo
+
+The project is live on [Vercel](https://sebbes-zoo.vercel.app/)
 
 ## License
 
