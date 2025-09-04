@@ -68,28 +68,6 @@ export function LoveProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, []);
 
-  // Auto-decrease love every 10 minutes
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLoveState(prev => {
-        const newState = { ...prev };
-        let hasChanges = false;
-
-        Object.keys(newState).forEach(animalId => {
-          const currentLevel = newState[Number(animalId)];
-          if (currentLevel > 0) {
-            newState[Number(animalId)] = currentLevel - 1;
-            hasChanges = true;
-          }
-        });
-
-        return hasChanges ? newState : prev;
-      });
-    }, 10 * 60 * 1000); // 10 minutes
-
-    return () => clearInterval(interval);
-  }, []);
-
   /**
    * Gives love to an animal with random biting mechanics
    * @param animalId - The ID of the animal to give love to
